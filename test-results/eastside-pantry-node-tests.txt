@@ -1,0 +1,29 @@
+✔ network is valid, has no demo mode and keeps its grounding and partner rules (7.1404ms)
+✔ agentTools are local-only page actions or shared bridge actions, with no TODO left (8.6949ms)
+✔ a shared write lists exact callers, never "*" (2.0861ms)
+✔ front agent reads page state through a website tool (17.035ms)
+ℹ Each model call sends 5524 characters of system prompt and 2951 of tool definitions.
+✔ the write tool changes the state and refuses an unknown ID (6.9623ms)
+✔ irreversible action needs confirmation and a decline changes nothing (4.9254ms)
+✔ each irreversible action has its own dialog words (0.4434ms)
+✔ the page has no template text left (1.6719ms)
+✔ the dialog shows the real call and changes nothing (1.4798ms)
+✔ only the dialog's confirm button confirms (1.6198ms)
+✔ a call the site would refuse opens no dialog (3.8716ms)
+✔ a partner's action with the same name gets the runtime's dialog (0.9675ms)
+✔ a chat form that bundles the irreversible action runs nothing (1.8338ms)
+✔ other chat forms with several actions get the runtime's dialog (0.2102ms)
+✔ the consent card gets focus, and focus then returns to the chat (0.3348ms)
+✔ a visitor typing in the page's form keeps focus when a consent card appears (0.1416ms)
+✔ the page says its request form is a simulation (R3) (3.2786ms)
+✔ the published x-doorstep profile is valid and matches the page (6.2684ms)
+✔ the bridge shares the public read with every site and the write with the navigator only (2.0993ms)
+✔ an approved irreversible call stores the record (5.6875ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 226.5474

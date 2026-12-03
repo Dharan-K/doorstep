@@ -1,0 +1,197 @@
+{
+  "brand": "Eastside Community Pantry Assistant",
+  "networks": [
+    {
+      "name": "eastside_pantry",
+      "front_man": "pantry_desk",
+      "hocon": "./eastside_pantry.network.json",
+      "description": "Ask about Eastside Community Pantry's free food and family services, who each is for, this week's pickup slots, and make a simulated pickup request.",
+      "tags": [
+        "agentified-website",
+        "doorstep-provider",
+        "demo-organisation"
+      ],
+      "sample_queries": [
+        "Who can use the weekly grocery pickup, and what do I need to bring?",
+        "Which pickup slots still have places this week?",
+        "Fill in the request form for Saturday morning for a household of 4.",
+        "Make a simulated pickup request for Tuesday morning for 2 people.",
+        "Can you deliver food to my home?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "eastside_pantry",
+    "front_man": "pantry_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#2f6b47"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "eastside_pantry",
+        "front_man": "pantry_desk",
+        "aliases": [
+          "eastside_pantry",
+          "pantry_desk"
+        ],
+        "url": "eastside_pantry"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_pantry_state",
+      "fill_request_form",
+      "request_pickup",
+      "request_pantry_pickup"
+    ]
+  },
+  "x-doorstep": {
+    "profile_version": "0.1",
+    "provider": {
+      "name": "Eastside Community Pantry",
+      "demo": true,
+      "notice": "Demo organisation. This pantry, its town and its rules are made up for a demonstration. It is not a real service."
+    },
+    "services": [
+      {
+        "id": "weekly_groceries",
+        "name": "Weekly grocery pickup",
+        "category": "food",
+        "who": "Households living in the East, Harbor or North districts with a monthly income at or below $1,500 for one person plus $500 for each additional person (demo rule).",
+        "requires": [
+          "area",
+          "household_size",
+          "monthly_income"
+        ],
+        "eligibility": {
+          "and": [
+            {
+              "in": [
+                {
+                  "var": "area"
+                },
+                [
+                  "east",
+                  "harbor",
+                  "north"
+                ]
+              ]
+            },
+            {
+              "<=": [
+                {
+                  "var": "monthly_income"
+                },
+                {
+                  "+": [
+                    1500,
+                    {
+                      "*": [
+                        500,
+                        {
+                          "-": [
+                            {
+                              "var": "household_size"
+                            },
+                            1
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "unmet": "income_or_area_outside_rules",
+        "documents": [],
+        "bring": "No ID or proof of income needed. Bring your own bags if you can.",
+        "booking": "slot"
+      },
+      {
+        "id": "baby_supplies",
+        "name": "Baby supplies",
+        "category": "family",
+        "who": "Households in the East, Harbor or North districts with at least one child under 3 (demo rule).",
+        "requires": [
+          "area",
+          "children_under_3"
+        ],
+        "eligibility": {
+          "and": [
+            {
+              "in": [
+                {
+                  "var": "area"
+                },
+                [
+                  "east",
+                  "harbor",
+                  "north"
+                ]
+              ]
+            },
+            {
+              ">=": [
+                {
+                  "var": "children_under_3"
+                },
+                1
+              ]
+            }
+          ]
+        },
+        "unmet": "no_child_under_3_or_area_outside_rules",
+        "documents": [],
+        "bring": "Nothing to bring. Tell us the nappy size when you arrive.",
+        "booking": "slot"
+      },
+      {
+        "id": "fresh_market",
+        "name": "Free fresh produce market",
+        "category": "food",
+        "who": "Everyone. No questions asked.",
+        "requires": [],
+        "eligibility": true,
+        "unmet": "",
+        "documents": [],
+        "bring": "Your own bags.",
+        "booking": "walk_in"
+      }
+    ]
+  }
+}

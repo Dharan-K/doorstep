@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "doorstep_navigator",
+      "front_man": "navigator",
+      "aliases": [
+        "doorstep_navigator",
+        "navigator"
+      ],
+      "url": "doorstep_navigator"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

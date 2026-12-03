@@ -1,0 +1,25 @@
+Partner network: http://127.0.0.1:8181/eastside_pantry
+Caller origin: http://localhost:8180
+Read: http://127.0.0.1:8181/agent-manifest.json (200)
+Read: http://127.0.0.1:8181/eastside_pantry.network.json (200)
+Read: http://127.0.0.1:8181/links.json (200)
+Read: http://127.0.0.1:8181/bridge/action-bridge.html (200)
+Read: http://127.0.0.1:8181/runtime/action-bridge.js (200)
+Read: http://127.0.0.1:8181/bridge/agent-manifest.json (200)
+Read: http://127.0.0.1:8181/bridge/bridge-actions.js (200)
+
+What the partner's network can reach. It runs in this site's visitor's browser, on the visitor's key, and its instructions read every request.
+Its bridge loads http://127.0.0.1:8181/bridge/bridge-actions.js. The partner's agents get the reads in it that list this site's origin or "*" in callerOrigins and are in the partner's actions.agentTools. Each runs in a hidden frame on the partner's origin.
+Its front agent's instructions start: "You are the assistant on the Eastside Community Pantry website, a demo food pantry offering free weekly groceries, baby supplies and a free fresh produce market, with pickup slots you can request as a simulation."
+It runs on the visitor's model, or else this site's front-agent model, within this site's step limit. Below are the models it names:
+  - pantry_desk (front agent): model alibaba/qwen3.8-flash, max_steps 8
+      nothing beyond the partner's own agents
+  links.json: none
+
+Add to this site:
+  allowed_peers in agent-manifest.json: "http://127.0.0.1:8181"
+  tools of the calling agent: "http://127.0.0.1:8181/eastside_pantry"
+  link_labels in the .hocon: "http://127.0.0.1:8181/eastside_pantry": "Eastside Community Pantry Assistant" (suggested; write your own)
+  Tool name the model sees: eastside_pantry
+
+OK: http://127.0.0.1:8181/eastside_pantry can be called from http://localhost:8180.

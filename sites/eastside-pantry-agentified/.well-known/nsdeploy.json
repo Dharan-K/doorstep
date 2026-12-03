@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "eastside_pantry",
+      "front_man": "pantry_desk",
+      "aliases": [
+        "eastside_pantry",
+        "pantry_desk"
+      ],
+      "url": "eastside_pantry"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

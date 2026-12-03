@@ -1,0 +1,5 @@
+# Byte-exact checkouts on every machine. No line-ending conversion, ever.
+# The vendored upstream repo and every runtime/ copy are verified by sha256
+# (scripts/verify-runtime-pin.mjs), and every file in this repo is LF.
+# A CRLF conversion caused 5 false upstream test failures in Phase 1.
+* -text

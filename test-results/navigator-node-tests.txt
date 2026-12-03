@@ -1,0 +1,21 @@
+✔ network: 2 agents, only provider_desk calls providers, peers match providers.js (7.3226ms)
+✔ the runtime never scrapes page forms: no hostPage, pages or catalog in the manifest (2.1238ms)
+✔ C12: site-actions.js (model-callable) cannot import private state, the evaluator or the plan model (2.1731ms)
+✔ C2/C3: private modules use no storage, cookies or URLs; only details-panel writes details (7.8854ms)
+✔ C13: both privacy texts appear verbatim (above the panel and under the chat) (2.8038ms)
+✔ private state: tokens, field names only, evaluation after a provider loads, clear (2.6235ms)
+✔ plan: fixed wording, not-contacted providers, never household values (0.8839ms)
+✔ containsToken is case-insensitive and sees URI-encoded text (0.189ms)
+✔ G1: blocks a request with a detail or over 140 chars without showing a card; logs allowed cards (0.7593ms)
+✔ G1 runs even for an origin the visitor chose to Always allow (0.2933ms)
+✔ G2: refuses a provider action carrying a detail, allows page actions, captures simulated receipts (1.0264ms)
+✔ G3: blocks a fetch whose body or URL carries a detail, logs and passes others (28.1051ms)
+✔ R1 hook: evaluates only after a consented peer load or call, only for known providers (0.5794ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 195.1428

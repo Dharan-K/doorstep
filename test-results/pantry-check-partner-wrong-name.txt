@@ -1,0 +1,6 @@
+Partner network: http://127.0.0.1:8181/not_a_network
+Caller origin: any site. Pass --origin <this site's origin> to check yours.
+Read: http://127.0.0.1:8181/agent-manifest.json (200)
+
+ERROR: The manifest lists no network named "not_a_network", and a caller never runs another one. It lists: eastside_pantry.
+FAILED with 1 error(s).

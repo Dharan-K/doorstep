@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "doorstep_navigator"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

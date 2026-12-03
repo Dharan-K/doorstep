@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eastside Community Pantry (demo)</title>
+  <meta name="description" content="A made-up community food pantry used to demonstrate open agentic websites.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <p class="demo-banner" id="demo-banner" role="note">Demo organisation. This pantry, its town and its rules are made up for a demonstration. It is not a real service.</p>
+  <header class="site-header">
+    <p class="brand">Eastside Community Pantry</p>
+    <p class="tagline">Free food and family supplies for Riverbend's East, Harbor and North districts.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="services-heading">
+      <h2 id="services-heading">What we offer</h2>
+      <div id="services" class="cards"></div>
+    </section>
+
+    <section aria-labelledby="slots-heading">
+      <h2 id="slots-heading">This week's pickup slots</h2>
+      <table class="slots">
+        <thead><tr><th scope="col">Service</th><th scope="col">Day</th><th scope="col">Time</th><th scope="col">Places left</th></tr></thead>
+        <tbody id="slot-rows"></tbody>
+      </table>
+      <h3>Walk in, no slot needed</h3>
+      <ul id="walk-in"></ul>
+    </section>
+
+    <section aria-labelledby="request-heading" class="panel">
+      <h2 id="request-heading">Request a pickup slot (simulation)</h2>
+      <p class="sim-note">This form is a simulation. It keeps nothing after you close the page, creates no application, and no one will contact you.</p>
+      <form id="request-form">
+        <label for="slot">Slot</label>
+        <select id="slot" name="slot" required></select>
+        <label for="household">Household size</label>
+        <input id="household" name="household" type="number" min="1" max="12" value="1" required>
+        <p id="request-error" class="field-error" role="alert" hidden></p>
+        <button type="submit">Create simulated request</button>
+      </form>
+      <div id="receipt" class="receipt" role="status" hidden></div>
+    </section>
+
+    <section aria-labelledby="visit-heading">
+      <h2 id="visit-heading">Visit us</h2>
+      <dl id="facts" class="facts"></dl>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Eastside Community Pantry is a made-up organisation for a demonstration of open agentic websites.</p>
+  </footer>
+</body>
+</html>

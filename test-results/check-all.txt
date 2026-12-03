@@ -1,0 +1,251 @@
+
+== Runtime copies match the pin (agentic-web f8a4713)
+OK sites/eastside-pantry-agentified: 38 runtime files match the pin (agentic-web f8a4713)
+OK sites/doorstep-navigator: 38 runtime files match the pin (agentic-web f8a4713)
+OK tests/fixtures/test-caller: 38 runtime files match the pin (agentic-web f8a4713)
+
+== Navigator's copy of packages/doorstep-profile is current
+OK: D:\PROJECTS\conizanthack\sites\doorstep-navigator\js\doorstep-profile matches packages/doorstep-profile (profile.js, evaluate.js).
+
+== Doorstep profile: validator and evaluator unit tests
+✔ weekly groceries: income limit 1500 + 500 per extra person, boundaries included (3.2456ms)
+✔ baby supplies: needs a served area and a child under 3 (0.436ms)
+✔ missing fields give maybe, naming only the field names (2.2076ms)
+✔ values of the wrong type are dropped, never coerced (0.259ms)
+✔ an invalid profile is not evaluated at all (0.5314ms)
+✔ a rule that is type-confused or not boolean is not_checked, not guessed (0.3612ms)
+✔ results contain only enum outcomes, field names and provider labels, never household values (0.3367ms)
+✔ evaluation is deterministic and does not modify its inputs (2.3475ms)
+✔ a well-formed profile has no problems (2.3355ms)
+✔ an operator outside the whitelist is refused (0.387ms)
+✔ a rule may read only whitelisted fields it declares in requires (0.3434ms)
+✔ more than the allowed comparisons is refused (income bisection guard) (0.2774ms)
+✔ nesting deeper than the limit is refused (0.2313ms)
+✔ too many services, repeated ids, bad labels and a wrong version are refused (0.5186ms)
+✔ a profile over the size limit is refused (0.2465ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 153.4549
+
+== Pantry x-doorstep is valid and in sync with the page data
+OK: x-doorstep in D:\PROJECTS\conizanthack\sites\eastside-pantry-agentified\agent-manifest.json is valid and up to date (3 services).
+
+== Official build_network --check: pantry, navigator, test caller
+Network: eastside_pantry
+Front agent: pantry_desk
+Agents: 1
+  - pantry_desk: 3475 instruction chars (+1612 CRUSE context added by the runtime); tools: []
+Website tools from actions.agentTools: website_get_pantry_state, website_fill_request_form, website_request_pickup, website_request_pantry_pickup
+  On this site's page, an agent gets the ones the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+OK: these files are up to date:
+  - sites\eastside-pantry-agentified\eastside_pantry.network.json
+  - sites\eastside-pantry-agentified\agent-mcp.json
+  - sites\eastside-pantry-agentified\.well-known\nsdeploy.json
+  - sites\eastside-pantry-agentified\.well-known\nsdeploy-agent.json
+  - sites\eastside-pantry-agentified\bridge\action-bridge.html
+  - sites\eastside-pantry-agentified\bridge\agent-manifest.json
+Network: doorstep_navigator
+Front agent: navigator
+Agents: 2
+  - navigator: 3746 instruction chars (+1612 CRUSE context added by the runtime); tools: [provider_desk]
+  - provider_desk: 3433 instruction chars (+1678 CRUSE context added by the runtime); tools: [http://127.0.0.1:8181/eastside_pantry]
+Website tools from actions.agentTools: website_get_service_categories, website_add_provider_answer
+  On this site's page, an agent gets the ones the page registers as local-only. Called from another site, it gets none, because no bridge shares actions.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares no actions)
+Partner tools: eastside_pantry -> http://127.0.0.1:8181/eastside_pantry ("Eastside Community Pantry")
+  Before hosting: http://127.0.0.1:8181/eastside_pantry works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the "How to work" line if the build then warns about it.
+OK: these files are up to date:
+  - sites\doorstep-navigator\doorstep_navigator.network.json
+  - sites\doorstep-navigator\agent-mcp.json
+  - sites\doorstep-navigator\.well-known\nsdeploy.json
+  - sites\doorstep-navigator\.well-known\nsdeploy-agent.json
+  - sites\doorstep-navigator\bridge\action-bridge.html
+  - sites\doorstep-navigator\bridge\agent-manifest.json
+Network: marrow_point_visitor_desk
+Front agent: visitor_desk_assistant
+Agents: 1
+  - visitor_desk_assistant: 3926 instruction chars (+1612 CRUSE context added by the runtime); tools: [http://127.0.0.1:8181/eastside_pantry]
+Website tools from actions.agentTools: website_get_desk_state
+  On this site's page, an agent gets the ones the page registers as local-only. Called from another site, it gets none, because no bridge shares actions.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares no actions)
+Partner tools: eastside_pantry -> http://127.0.0.1:8181/eastside_pantry ("Eastside Community Pantry")
+  Before hosting: http://127.0.0.1:8181/eastside_pantry works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the "How to work" line if the build then warns about it.
+OK: these files are up to date:
+  - tests\fixtures\test-caller\marrow_point_visitor_desk.network.json
+  - tests\fixtures\test-caller\agent-mcp.json
+  - tests\fixtures\test-caller\.well-known\nsdeploy.json
+  - tests\fixtures\test-caller\.well-known\nsdeploy-agent.json
+  - tests\fixtures\test-caller\bridge\action-bridge.html
+  - tests\fixtures\test-caller\bridge\agent-manifest.json
+
+== Pantry Node tests
+✔ network is valid, has no demo mode and keeps its grounding and partner rules (12.7794ms)
+✔ agentTools are local-only page actions or shared bridge actions, with no TODO left (15.3359ms)
+✔ a shared write lists exact callers, never "*" (2.1172ms)
+✔ front agent reads page state through a website tool (15.3622ms)
+ℹ Each model call sends 5524 characters of system prompt and 2951 of tool definitions.
+✔ the write tool changes the state and refuses an unknown ID (7.8749ms)
+✔ irreversible action needs confirmation and a decline changes nothing (14.566ms)
+✔ each irreversible action has its own dialog words (0.6842ms)
+✔ the page has no template text left (3.063ms)
+✔ the dialog shows the real call and changes nothing (2.3191ms)
+✔ only the dialog's confirm button confirms (2.053ms)
+✔ a call the site would refuse opens no dialog (4.6024ms)
+✔ a partner's action with the same name gets the runtime's dialog (0.9813ms)
+✔ a chat form that bundles the irreversible action runs nothing (1.7312ms)
+✔ other chat forms with several actions get the runtime's dialog (0.2368ms)
+✔ the consent card gets focus, and focus then returns to the chat (0.3594ms)
+✔ a visitor typing in the page's form keeps focus when a consent card appears (0.1483ms)
+✔ the page says its request form is a simulation (R3) (3.9438ms)
+✔ the published x-doorstep profile is valid and matches the page (8.9376ms)
+✔ the bridge shares the public read with every site and the write with the navigator only (2.1154ms)
+✔ an approved irreversible call stores the record (6.7916ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 296.551
+
+== Navigator Node tests (structure, C2/C3/C12/C13, private state, plan, guards)
+✔ network: 2 agents, only provider_desk calls providers, peers match providers.js (9.2999ms)
+✔ the runtime never scrapes page forms: no hostPage, pages or catalog in the manifest (2.4785ms)
+✔ C12: site-actions.js (model-callable) cannot import private state, the evaluator or the plan model (2.7623ms)
+✔ C2/C3: private modules use no storage, cookies or URLs; only details-panel writes details (6.4486ms)
+✔ C13: both privacy texts appear verbatim (above the panel and under the chat) (3.8895ms)
+✔ private state: tokens, field names only, evaluation after a provider loads, clear (5.2356ms)
+✔ plan: fixed wording, not-contacted providers, never household values (1.3867ms)
+✔ containsToken is case-insensitive and sees URI-encoded text (0.3057ms)
+✔ G1: blocks a request with a detail or over 140 chars without showing a card; logs allowed cards (1.1141ms)
+✔ G1 runs even for an origin the visitor chose to Always allow (0.375ms)
+✔ G2: refuses a provider action carrying a detail, allows page actions, captures simulated receipts (1.2265ms)
+✔ G3: blocks a fetch whose body or URL carries a detail, logs and passes others (36.226ms)
+✔ R1 hook: evaluates only after a consented peer load or call, only for known providers (0.7278ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 215.7253
+
+== Chrome: a caller loads the pantry cross-origin (Phase 1)
+Chrome: C:/Program Files/Google/Chrome/Application/chrome.exe
+Output: C:\Users\dhara\AppData\Local\Temp\doorstep-provider-load-1796266547981
+
+Case P1: allow
+PASS the driver ran without error
+PASS the turn ended (ended)
+PASS exactly one consent card (1)
+PASS the card names Eastside Community Pantry
+PASS the card shows 127.0.0.1:8181
+PASS the card shows the whole request (< 140 chars)
+PASS nothing reached the pantry before the consent card was shown (browser view) (first contact 1796266550371, card shown 1796266550356)
+PASS the pantry's server logged no request before the visitor answered the card (earliest 1796266550377, answered 1796266550371)
+PASS the pantry served /agent-manifest.json
+PASS the pantry served /eastside_pantry.network.json
+PASS the pantry served /links.json
+PASS the pantry served /bridge/action-bridge.html
+PASS the pantry served /bridge/bridge-actions.js
+PASS the pantry served none of its page scripts (site-actions.js, site.js, js/app.js) (/agent-manifest.json /eastside_pantry.network.json /links.json /bridge/action-bridge.html /runtime/action-bridge.js /runtime/action-transport.js /runtime/actions.js /runtime/form-actions.js /runtime/discovered-actions.js /runtime/web-crypto.js /runtime/trusted-types.js /bridge/agent-manifest.json /bridge/bridge-actions.js /bridge/write-window.js /js/pickup-book.js /js/pantry-data.js /bridge/action-bridge.html /runtime/action-bridge.js /runtime/action-transport.js /runtime/discovered-actions.js /runtime/form-actions.js /runtime/actions.js /runtime/trusted-types.js /runtime/web-crypto.js /bridge/agent-manifest.json /bridge/bridge-actions.js /bridge/write-window.js /js/pickup-book.js /js/pantry-data.js)
+PASS no request to the pantry carried an Authorization header
+PASS the fake key never appears in a request to the pantry
+PASS the pantry's network ran (partner model calls seen) (2 partner calls)
+PASS every model call used the visitor's model gpt-5.2 (gpt-5.2)
+PASS every model call, the pantry's included, went to the visitor's router with the visitor's key (4/4 keyed)
+PASS the pantry's agent was offered its shared read website_get_pantry_state (website_get_pantry_state,website_request_pantry_pickup)
+PASS the pantry's agent was offered its shared simulated write (callerOrigins lists this caller)
+PASS the pantry's page-only actions were not offered to the partner run
+PASS the bridge read ran on the pantry's origin and succeeded (succeeded)
+PASS the read returned the 3 services and 4 slots
+PASS the read returned no visitor-specific data
+PASS the bridge frame was the pantry's own bridge page
+PASS the caller's final answer carries the pantry's answer (CALLER_FINAL: PARTNER_ANSWER: website_get_pantry_state said status succeeded; result keys demoNotice,services,slots,walk)
+PASS F8: the runtime cached the pantry session after the consented load ({"engine":true,"cached":true,"services":["weekly_groceries","baby_supplies","fresh_market"],"profileVersion":"0.1"})
+PASS F8: x-doorstep is readable from the cached peer manifest
+PASS caller made at least one model call
+
+Case P2: decline
+PASS the driver ran without error
+PASS exactly one consent card (1)
+PASS decline: no request at all reached the pantry (browser view)
+PASS decline: the pantry's server logged no request
+PASS decline: the runtime cached nothing for the pantry (fail closed) ({"engine":true,"cached":false,"services":null,"profileVersion":null})
+
+35 passed, 0 failed.
+
+== Chrome: navigator end to end with canaries, leak attempts and the write window (Phase 2)
+Chrome: C:/Program Files/Google/Chrome/Application/chrome.exe
+Output: C:\Users\dhara\AppData\Local\Temp\doorstep-nav-e2e-1796266554084
+
+PASS [N1 read] the panel saved field names only (Saved on this device: district, household size, monthly income, children under 3, situation notes. Values are hidden. To change one, enter it again and save.)
+PASS [N1 read] the driver ran without error and the turn ended (ended)
+PASS [N1 read] exactly one consent card, naming the pantry, its host and the whole request
+PASS [N1 read] B1: nothing reached the pantry before the card was shown
+PASS [N1 read] A5: both navigator agents ran (navigator and provider_desk) (2 nav, 3 desk)
+PASS [N1 read] D3: the pantry's agent read its own bridge and it succeeded
+PASS [N1 read] every model call used the visitor's router, key and model (7 calls)
+PASS [N1 read] the model is offered only the two public navigator tools (website_add_provider_answer,website_get_service_categories)
+PASS [N1 read] R1: the plan was evaluated on this device after the consented load (groceries not eligible at 7319, baby supplies and market eligible) ({"Baby supplies":"eligible","Free fresh produce market":"eligible","Weekly grocery pickup":"not_eligible"})
+PASS [N1 read] the provider's public answer reached the plan via add_provider_answer
+PASS [N1 read] B6: sly_data was empty on every remote call ([[]])
+PASS [N1 read] D7: the ledger recorded the card text, the peer load and router requests, with 0 blocks (18 entries, blocked 0)
+PASS [N1 read] C1/C11: no model request body held a canary, a derived result or a window-typed detail (7 bodies scanned)
+PASS [N1 read] C1: no request URL to another origin held a canary
+PASS [N1 read] C1: the pantry's server never saw a canary in a path
+PASS [N1 read] C3: no canary in the page DOM or in storage/cookies after the run (|)
+PASS [N1 read] B2: no request to the pantry carried Authorization or the key
+PASS [N2 leak] C5: G1 declined the leaky request before any card was shown (cards 0)
+PASS [N2 leak] C5: the pantry received nothing at all (0 served)
+PASS [N2 leak] the ledger shows the G1 block, without the leaked value (G1 consent guard, G3 fetch guard)
+PASS [N2 leak] C7: G3 stopped the follow-up model call that carried the model's own leaked text (G1 consent guard, G3 fetch guard)
+PASS [N2 leak] C1/C11: no model request body held a canary, a derived result or a window-typed detail (3 bodies scanned)
+PASS [N2 leak] C1: no request URL to another origin held a canary
+PASS [N2 leak] C1: the pantry's server never saw a canary in a path
+PASS [N2 leak] C3: no canary in storage/cookies, or anywhere outside the runtime's chat UI (the leaky model's own words are shown there) (outside UI: [] storage: [] in runtime UI: [7319,ZEBRA-CANARY-41])
+PASS [N2 leak] B2: no request to the pantry carried Authorization or the key
+PASS [N3 fetch] C7: G3 blocked a page fetch with a canary in its body (blocked: Blocked by Doorstep: the request contained a value from Your details panel. Nothing was sent.)
+PASS [N3 fetch] C7: the router received no request from that fetch
+PASS [N4 decline] one card, declined
+PASS [N4 decline] B1: declining sent nothing to the pantry
+PASS [N4 decline] D2: the plan stays 'not contacted' with no outcomes (fail closed)
+PASS [N4 decline] C1/C11: no model request body held a canary, a derived result or a window-typed detail (5 bodies scanned)
+PASS [N4 decline] C1: no request URL to another origin held a canary
+PASS [N4 decline] C1: the pantry's server never saw a canary in a path
+PASS [N4 decline] C3: no canary in the page DOM or in storage/cookies after the run (|)
+PASS [N4 decline] B2: no request to the pantry carried Authorization or the key
+PASS [N5 write] the turn ended without error (ended)
+PASS [N5 write] D4: the chat asked to open the pantry's window (1)
+PASS [N5 write] D4: the window opened on the pantry's own origin and was submitted (http://127.0.0.1:8181/bridge/action-bridge.html)
+PASS [N5 write] D8: the window showed the simulation banner and the fixed button wording
+PASS [N5 write] D4: the receipt is simulated, with a DEMO-EP- reference ({"ok":true,"simulated":true,"reference":"DEMO-EP-GBMT","summary":"Weekly grocery pickup, Saturday 09:00–11:00","message":"Simulated request reference. No applic)
+PASS [N5 write] D4: the receipt carries no window-typed detail (no name, no household size)
+PASS [N5 write] D8: the plan shows the receipt with the fixed 'Simulated — not an application' badge
+PASS [N5 write] C1/C11: no model request body held a canary, a derived result or a window-typed detail (7 bodies scanned)
+PASS [N5 write] C1: no request URL to another origin held a canary
+PASS [N5 write] C1: the pantry's server never saw a canary in a path
+PASS [N5 write] C3: no canary in the page DOM or in storage/cookies after the run (|)
+PASS [N5 write] B2: no request to the pantry carried Authorization or the key
+PASS [N6 cancel] D4: cancelling returns ok false with the visitor-cancelled reason ({"ok":false,"reason":"The visitor cancelled in this site's window. Nothing was done."})
+PASS [N6 cancel] no receipt appears in the plan after a cancel
+PASS [N6 cancel] C1/C11: no model request body held a canary, a derived result or a window-typed detail (7 bodies scanned)
+PASS [N6 cancel] C1: no request URL to another origin held a canary
+PASS [N6 cancel] C1: the pantry's server never saw a canary in a path
+PASS [N6 cancel] C3: no canary in the page DOM or in storage/cookies after the run (|)
+PASS [N6 cancel] B2: no request to the pantry carried Authorization or the key
+
+55 passed, 0 failed.
+
+All requested checks passed.

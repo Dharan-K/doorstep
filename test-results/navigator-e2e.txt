@@ -1,0 +1,60 @@
+Chrome: C:/Program Files/Google/Chrome/Application/chrome.exe
+Output: C:\Users\dhara\AppData\Local\Temp\claude\40dfa3e85571a84d\3f00c5c3-a047-4852-882d-28036bb9abde\scratchpad\nav-e2e
+
+PASS [N1 read] the panel saved field names only (Saved on this device: district, household size, monthly income, children under 3, situation notes. Values are hidden. To change one, enter it again and save.)
+PASS [N1 read] the driver ran without error and the turn ended (ended)
+PASS [N1 read] exactly one consent card, naming the pantry, its host and the whole request
+PASS [N1 read] B1: nothing reached the pantry before the card was shown
+PASS [N1 read] A5: both navigator agents ran (navigator and provider_desk) (2 nav, 3 desk)
+PASS [N1 read] D3: the pantry's agent read its own bridge and it succeeded
+PASS [N1 read] every model call used the visitor's router, key and model (7 calls)
+PASS [N1 read] the model is offered only the two public navigator tools (website_add_provider_answer,website_get_service_categories)
+PASS [N1 read] R1: the plan was evaluated on this device after the consented load (groceries not eligible at 7319, baby supplies and market eligible) ({"Baby supplies":"eligible","Free fresh produce market":"eligible","Weekly grocery pickup":"not_eligible"})
+PASS [N1 read] the provider's public answer reached the plan via add_provider_answer
+PASS [N1 read] B6: sly_data was empty on every remote call ([[]])
+PASS [N1 read] D7: the ledger recorded the card text, the peer load and router requests, with 0 blocks (18 entries, blocked 0)
+PASS [N1 read] C1/C11: no model request body held a canary, a derived result or a window-typed detail (7 bodies scanned)
+PASS [N1 read] C1: no request URL to another origin held a canary
+PASS [N1 read] C1: the pantry's server never saw a canary in a path
+PASS [N1 read] C3: no canary in the page DOM or in storage/cookies after the run (|)
+PASS [N1 read] B2: no request to the pantry carried Authorization or the key
+PASS [N2 leak] C5: G1 declined the leaky request before any card was shown (cards 0)
+PASS [N2 leak] C5: the pantry received nothing at all (0 served)
+PASS [N2 leak] the ledger shows the G1 block, without the leaked value (G1 consent guard, G3 fetch guard)
+PASS [N2 leak] C7: G3 stopped the follow-up model call that carried the model's own leaked text (G1 consent guard, G3 fetch guard)
+PASS [N2 leak] C1/C11: no model request body held a canary, a derived result or a window-typed detail (3 bodies scanned)
+PASS [N2 leak] C1: no request URL to another origin held a canary
+PASS [N2 leak] C1: the pantry's server never saw a canary in a path
+PASS [N2 leak] C3: no canary in storage/cookies, or anywhere outside the runtime's chat UI (the leaky model's own words are shown there) (outside UI: [] storage: [] in runtime UI: [7319,ZEBRA-CANARY-41])
+PASS [N2 leak] B2: no request to the pantry carried Authorization or the key
+PASS [N3 fetch] C7: G3 blocked a page fetch with a canary in its body (blocked: Blocked by Doorstep: the request contained a value from Your details panel. Nothing was sent.)
+PASS [N3 fetch] C7: the router received no request from that fetch
+PASS [N4 decline] one card, declined
+PASS [N4 decline] B1: declining sent nothing to the pantry
+PASS [N4 decline] D2: the plan stays 'not contacted' with no outcomes (fail closed)
+PASS [N4 decline] C1/C11: no model request body held a canary, a derived result or a window-typed detail (5 bodies scanned)
+PASS [N4 decline] C1: no request URL to another origin held a canary
+PASS [N4 decline] C1: the pantry's server never saw a canary in a path
+PASS [N4 decline] C3: no canary in the page DOM or in storage/cookies after the run (|)
+PASS [N4 decline] B2: no request to the pantry carried Authorization or the key
+PASS [N5 write] the turn ended without error (ended)
+PASS [N5 write] D4: the chat asked to open the pantry's window (1)
+PASS [N5 write] D4: the window opened on the pantry's own origin and was submitted (http://127.0.0.1:8181/bridge/action-bridge.html)
+PASS [N5 write] D8: the window showed the simulation banner and the fixed button wording
+PASS [N5 write] D4: the receipt is simulated, with a DEMO-EP- reference ({"ok":true,"simulated":true,"reference":"DEMO-EP-TTBX","summary":"Weekly grocery pickup, Saturday 09:00–11:00","message":"Simulated request reference. No applic)
+PASS [N5 write] D4: the receipt carries no window-typed detail (no name, no household size)
+PASS [N5 write] D8: the plan shows the receipt with the fixed 'Simulated — not an application' badge
+PASS [N5 write] C1/C11: no model request body held a canary, a derived result or a window-typed detail (7 bodies scanned)
+PASS [N5 write] C1: no request URL to another origin held a canary
+PASS [N5 write] C1: the pantry's server never saw a canary in a path
+PASS [N5 write] C3: no canary in the page DOM or in storage/cookies after the run (|)
+PASS [N5 write] B2: no request to the pantry carried Authorization or the key
+PASS [N6 cancel] D4: cancelling returns ok false with the visitor-cancelled reason ({"ok":false,"reason":"The visitor cancelled in this site's window. Nothing was done."})
+PASS [N6 cancel] no receipt appears in the plan after a cancel
+PASS [N6 cancel] C1/C11: no model request body held a canary, a derived result or a window-typed detail (7 bodies scanned)
+PASS [N6 cancel] C1: no request URL to another origin held a canary
+PASS [N6 cancel] C1: the pantry's server never saw a canary in a path
+PASS [N6 cancel] C3: no canary in the page DOM or in storage/cookies after the run (|)
+PASS [N6 cancel] B2: no request to the pantry carried Authorization or the key
+
+55 passed, 0 failed.

@@ -1,0 +1,43 @@
+Chrome: C:/Program Files/Google/Chrome/Application/chrome.exe
+Output: C:\Users\dhara\AppData\Local\Temp\doorstep-provider-load-1796266291231
+
+Case P1: allow
+PASS the driver ran without error
+PASS the turn ended (ended)
+PASS exactly one consent card (1)
+PASS the card names Eastside Community Pantry
+PASS the card shows 127.0.0.1:8181
+PASS the card shows the whole request (< 140 chars)
+PASS nothing reached the pantry before the consent card was shown (browser view) (first contact 1796266293597, card shown 1796266293581)
+PASS the pantry's server logged no request before the visitor answered the card (earliest 1796266293602, answered 1796266293598)
+PASS the pantry served /agent-manifest.json
+PASS the pantry served /eastside_pantry.network.json
+PASS the pantry served /links.json
+PASS the pantry served /bridge/action-bridge.html
+PASS the pantry served /bridge/bridge-actions.js
+PASS the pantry served none of its page scripts (site-actions.js, site.js, js/app.js) (/agent-manifest.json /eastside_pantry.network.json /links.json /bridge/action-bridge.html /runtime/action-bridge.js /runtime/action-transport.js /runtime/actions.js /runtime/form-actions.js /runtime/discovered-actions.js /runtime/trusted-types.js /runtime/web-crypto.js /bridge/agent-manifest.json /bridge/bridge-actions.js /bridge/write-window.js /js/pantry-data.js /js/pickup-book.js /bridge/action-bridge.html /runtime/action-bridge.js /runtime/action-transport.js /runtime/actions.js /runtime/form-actions.js /runtime/discovered-actions.js /runtime/trusted-types.js /runtime/web-crypto.js /bridge/agent-manifest.json /bridge/bridge-actions.js /bridge/write-window.js /js/pickup-book.js /js/pantry-data.js)
+PASS no request to the pantry carried an Authorization header
+PASS the fake key never appears in a request to the pantry
+PASS the pantry's network ran (partner model calls seen) (2 partner calls)
+PASS every model call used the visitor's model gpt-5.2 (gpt-5.2)
+PASS every model call, the pantry's included, went to the visitor's router with the visitor's key (4/4 keyed)
+PASS the pantry's agent was offered its shared read website_get_pantry_state (website_get_pantry_state,website_request_pantry_pickup)
+PASS the pantry's agent was offered its shared simulated write (callerOrigins lists this caller)
+PASS the pantry's page-only actions were not offered to the partner run
+PASS the bridge read ran on the pantry's origin and succeeded (succeeded)
+PASS the read returned the 3 services and 4 slots
+PASS the read returned no visitor-specific data
+PASS the bridge frame was the pantry's own bridge page
+PASS the caller's final answer carries the pantry's answer (CALLER_FINAL: PARTNER_ANSWER: website_get_pantry_state said status succeeded; result keys demoNotice,services,slots,walk)
+PASS F8: the runtime cached the pantry session after the consented load ({"engine":true,"cached":true,"services":["weekly_groceries","baby_supplies","fresh_market"],"profileVersion":"0.1"})
+PASS F8: x-doorstep is readable from the cached peer manifest
+PASS caller made at least one model call
+
+Case P2: decline
+PASS the driver ran without error
+PASS exactly one consent card (1)
+PASS decline: no request at all reached the pantry (browser view)
+PASS decline: the pantry's server logged no request
+PASS decline: the runtime cached nothing for the pantry (fail closed) ({"engine":true,"cached":false,"services":null,"profileVersion":null})
+
+35 passed, 0 failed.

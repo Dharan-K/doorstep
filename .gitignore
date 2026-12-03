@@ -1,0 +1,22 @@
+# Secrets and local configuration: never commit
+.env
+.env.*
+*.pem
+*.key
+.npmrc
+
+# Dependencies and build caches (the project has none; keep it that way)
+node_modules/
+
+# Test scratch: Chrome profiles, mutation-test copies, backups
+chrome-profile/
+sites/_*/
+*.orig
+*.bak
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

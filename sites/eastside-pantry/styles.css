@@ -1,0 +1,72 @@
+:root {
+  --ink: #1f2a24;
+  --muted: #4f5d55;
+  --paper: #fbfaf6;
+  --card: #ffffff;
+  --line: #d9ded6;
+  --brand: #2f6b47;
+  --brand-dark: #234f35;
+  --warn-bg: #fff4d6;
+  --warn-ink: #5c4300;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.5; }
+main, .site-header, .site-footer { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+
+.demo-banner {
+  margin: 0;
+  padding: 8px 16px;
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  font-weight: 600;
+  text-align: center;
+}
+
+.site-header { padding-top: 24px; padding-bottom: 8px; }
+.brand { font-size: 1.75rem; font-weight: 700; color: var(--brand-dark); margin: 0; }
+.tagline { margin: 4px 0 0; color: var(--muted); }
+
+h2 { margin-top: 32px; color: var(--brand-dark); }
+.cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.card, .panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+}
+.card h3 { margin-top: 0; }
+
+.slots { width: 100%; border-collapse: collapse; background: var(--card); }
+.slots th, .slots td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); }
+
+form { display: grid; gap: 8px; max-width: 420px; }
+select, input, button { font: inherit; padding: 8px; }
+button {
+  background: var(--brand);
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:hover, button:focus-visible { background: var(--brand-dark); }
+button.secondary { background: #fff; color: var(--brand-dark); border: 1px solid var(--brand); }
+.field-error { color: #9b1c1c; margin: 0; }
+.sim-note { color: var(--warn-ink); background: var(--warn-bg); padding: 8px; border-radius: 6px; }
+.receipt { margin-top: 16px; padding: 12px; border: 2px dashed var(--warn-ink); border-radius: 8px; }
+.badge {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  font-weight: 700;
+}
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; }
+.facts dt { font-weight: 600; }
+.facts dd { margin: 0; }
+.site-footer { padding: 32px 16px; color: var(--muted); font-size: 0.9rem; }

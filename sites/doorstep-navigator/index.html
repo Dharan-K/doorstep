@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doorstep — find local help without giving away your details (demo)</title>
+  <meta name="description" content="Doorstep asks independent local help providers what they offer, and checks on your own device which services fit you.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <p class="demo-banner" role="note">Demo. The providers Doorstep asks are made-up organisations, and every request is a simulation.</p>
+  <header class="site-header">
+    <p class="brand">Doorstep</p>
+    <p class="tagline">Find local food, family and legal help. Your details stay on this device.</p>
+  </header>
+
+  <main class="layout">
+    <section id="details" class="panel" aria-labelledby="details-heading">
+      <h2 id="details-heading">Your details</h2>
+      <div id="privacy-panel-notice" class="privacy-notice">
+        <p><strong>Your details panel stays on this device.</strong> What you enter in "Your details" (income, household, situation notes) and the eligibility results it produces are kept only in this browser tab. They are not sent to the AI model or to any service provider, and they disappear when you close the tab or press "Clear my details".</p>
+        <p><strong>Chat messages are not private in the same way.</strong> Anything you type in the chat box is sent to the AI provider you selected in ⚙ AI model settings (for example Otari or OpenRouter) so the assistant can reply. Don't type income, names or personal circumstances in the chat. Use the details panel instead.</p>
+        <p><strong>What providers see.</strong> Each provider receives only the short question shown on its approval card, plus ordinary web traffic such as your IP address. A provider sees your name or contact details only if you type them into that provider's own form.</p>
+      </div>
+      <form id="details-form" data-nsdeploy-ignore autocomplete="off">
+        <label for="area">District</label>
+        <select id="area" name="area">
+          <option value="">Not given</option>
+          <option value="east">East</option>
+          <option value="harbor">Harbor</option>
+          <option value="north">North</option>
+          <option value="south">South</option>
+          <option value="west">West</option>
+          <option value="hillside">Hillside</option>
+        </select>
+        <label for="household_size">People in your household</label>
+        <input id="household_size" name="household_size" type="number" min="1" max="20" inputmode="numeric">
+        <label for="monthly_income">Household monthly income ($)</label>
+        <input id="monthly_income" name="monthly_income" type="number" min="0" step="1" inputmode="numeric">
+        <label for="children_under_3">Children under 3</label>
+        <input id="children_under_3" name="children_under_3" type="number" min="0" max="20" inputmode="numeric">
+        <label for="case_type">Legal problem, if any</label>
+        <select id="case_type" name="case_type">
+          <option value="">None / not given</option>
+          <option value="eviction">Eviction or housing</option>
+          <option value="benefits">Benefits</option>
+          <option value="debt">Debt</option>
+          <option value="family">Family</option>
+        </select>
+        <label for="notes">Situation notes (private, never sent)</label>
+        <textarea id="notes" name="notes" rows="3"></textarea>
+        <div class="buttons">
+          <button type="submit">Save on this device</button>
+          <button type="button" id="details-clear" class="secondary">Clear my details</button>
+        </div>
+      </form>
+      <p id="details-saved" role="status"></p>
+    </section>
+
+    <section id="plan-section" class="panel" aria-labelledby="plan-heading">
+      <h2 id="plan-heading">Your plan</h2>
+      <p class="muted">Built on this device from each provider's published rules and your details. The assistant cannot see it.</p>
+      <div id="plan" aria-live="polite"></div>
+    </section>
+
+    <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask providers</h2>
+      <p>The assistant asks each provider's own assistant what it offers, after you approve each one.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. Your details panel still works.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <p id="privacy-chat-notice" class="chat-notice">Chat messages go to your selected AI provider. Your details panel never leaves this device.</p>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section id="ledger-section" class="panel" aria-labelledby="ledger-heading">
+      <h2 id="ledger-heading">What left this browser</h2>
+      <p class="muted">Every request this page sent, by destination, and anything the privacy guards blocked.</p>
+      <div id="ledger"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Doorstep is a demonstration for the Open Agentic Web Challenge. It makes no real applications.</p>
+  </footer>
+</body>
+</html>
