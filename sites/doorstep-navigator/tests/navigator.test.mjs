@@ -6,7 +6,7 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { AgentNetwork, validateNetwork } from "../runtime/kernel.js";
-import { PROVIDERS, providerFor } from "../js/providers.js";
+import { PROVIDERS, providerByUrl, providerFor } from "../js/providers.js";
 import * as privateState from "../js/private-state.js";
 import { buildPlan, OUTCOME_TEXT, RECEIPT_BADGE, RECEIPT_NOTE } from "../js/plan-model.js";
 import { clearPlanInputs, publicInputs, recordSimulatedReceipt } from "../js/plan-inputs.js";
@@ -267,4 +267,173 @@ test("R1 hook: evaluates only after a consented peer load or call, only for know
   assert.deepEqual(adapter.stats.remoteCallSlyData, [[]]);
   emit({ kind: "remote_fetch", phase: "end", status: "ok", network: "other", fetchedUrls: { manifest: "http://evil.example/agent-manifest.json" } });
   assert.equal(loaded.length, 2, "an unknown peer is ignored");
+});
+
+// ---------- Phase 3A: no model-callable writes; answers, problems and redirects ----------
+
+test("3A: the navigator registers no write action; its only model tool is a read", async () => {
+  const registered = [];
+  const { registerActions } = await import("../site-actions.js");
+  registerActions({ register: (definition) => registered.push(definition) });
+  assert.deepEqual(registered.map((d) => [d.name, d.effect]), [["get_service_categories", "read"]]);
+  const manifest = JSON.parse(await read("agent-manifest.json"));
+  assert.deepEqual(manifest.actions.agentTools, ["get_service_categories"]);
+  const config = JSON.parse(await read("doorstep_navigator.network.json"));
+  assert.ok(!JSON.stringify(config).includes("add_provider_answer"), "no agent is told to write the plan");
+});
+
+function adapterWithAnswers(engine) {
+  const answers = [];
+  const problems = [];
+  const general = [];
+  let messages = 0;
+  const ledger = new Ledger();
+  installEngineAdapter(engine, {
+    pageOrigin: PAGE,
+    tokens: () => [],
+    ledger: ledger,
+    providerFor: providerFor,
+    providerByUrl: providerByUrl,
+    providerKeys: PROVIDERS.map((p) => p.key),
+    onProviderLoaded: () => {},
+    onSimulatedReceipt: () => {},
+    onProviderAnswer: (key, text) => answers.push([key, text]),
+    onProviderProblem: (key, text) => problems.push([key, text]),
+    onGeneralProblem: (text) => general.push(text),
+    onMessageStart: () => { messages += 1; },
+  });
+  return { answers, problems, general, ledger, messages: () => messages };
+}
+
+test("3A: provider answers come only from the provider's own front agent in the runtime trace", () => {
+  const engine = fakeEngine();
+  const { answers } = adapterWithAnswers(engine);
+  const emit = (detail) => engine.trace.dispatchEvent(new CustomEvent("event", { detail }));
+  emit({ kind: "agent_result", phase: "note", origin: "127.0.0.1:8181", network: "eastside_pantry", agent: "pantry_desk", text: "Slots on Tuesday and Saturday." });
+  emit({ kind: "agent_result", phase: "note", origin: "127.0.0.1:8181", network: "eastside_pantry", agent: "some_helper", text: "not the front agent" });
+  emit({ kind: "agent_result", phase: "note", origin: "localhost:8180", network: "doorstep_navigator", agent: "navigator", text: "our own agent" });
+  emit({ kind: "agent_result", phase: "note", origin: "evil.example", network: "eastside_pantry", agent: "pantry_desk", text: "impostor host" });
+  assert.deepEqual(answers, [["eastside_pantry", "Slots on Tuesday and Saturday."]]);
+});
+
+test("3A: the redirect guard refuses a cross-origin redirect and leaves same-origin requests alone", async () => {
+  const seen = [];
+  const target = {
+    location: { origin: PAGE },
+    Request: Request,
+    fetch: async (request) => {
+      seen.push([request.url, request.redirect]);
+      return request.url.includes("redirecting") ? new Response(null, { status: 302, headers: { Location: "http://elsewhere.example/" } }) : new Response("ok");
+    },
+  };
+  const ledger = new Ledger();
+  installFetchGuard({ tokens: () => [], ledger: ledger, target: target });
+  await assert.rejects(target.fetch("http://redirecting.example/agent-manifest.json"), /redirected this request/);
+  assert.equal(ledger.entries.at(-1).guard, "Redirect guard");
+  assert.equal(await (await target.fetch("http://127.0.0.1:8181/agent-manifest.json")).text(), "ok");
+  assert.equal(await (await target.fetch(`${PAGE}/agent-manifest.json`)).text(), "ok");
+  assert.deepEqual(seen.map(([, mode]) => mode), ["manual", "manual", "follow"], "cross-origin requests never follow redirects; same-origin ones do");
+});
+
+
+// ---------- Phase 3A.1 ----------
+
+const toolEnd = (engine, detail) => engine.trace.dispatchEvent(new CustomEvent("event", { detail: { kind: "tool", phase: "end", origin: "localhost:8180", ...detail } }));
+
+test("3A.1 B5: problems come from runtime metadata, and provider wording cannot fake one", async () => {
+  const { isRuntimeProblem } = await import("../runtime-adapter.js");
+  const engine = fakeEngine();
+  const { problems, general, ledger } = adapterWithAnswers(engine);
+  // A partner answer is always the runtime's JSON object, even if the provider's text
+  // starts with words a runtime message would use.
+  toolEnd(engine, { tool: "eastside_pantry", toolKind: "remote network", resultPreview: "{\"cruse\":1,\"text\":\"Skipped nothing: Error from tool 'x' is just our wording\"}" });
+  toolEnd(engine, { tool: "website_get_service_categories", toolKind: "website", resultPreview: "Error: this is page data, not a runtime problem" });
+  assert.equal(ledger.problems, 0, "neither is a runtime problem");
+  // Runtime-written strings for a network tool: a decline and a budget skip.
+  toolEnd(engine, { tool: "eastside_pantry", toolKind: "remote network", resultPreview: "The user declined to contact 127.0.0.1:8181. Proceed without it and note that to the user." });
+  toolEnd(engine, { tool: "other_net", toolKind: "remote network", resultPreview: "Skipped Other: that network was already consulted for this query." });
+  // A thrown error (status "error"), whatever its tool kind.
+  toolEnd(engine, { tool: "denied_net", toolKind: "remote network", status: "error", resultPreview: "Error from tool 'denied_net': Policy: x is not in allowed_peers" });
+  assert.equal(ledger.problems, 3);
+  assert.deepEqual(problems.map(([key]) => key), ["eastside_pantry"], "only a known provider's tool marks its card");
+  assert.equal(general.length, 2, "the others are plan-wide problems");
+  assert.equal(isRuntimeProblem({ toolKind: "linked network", resultPreview: "The user did not link 'x'. Continue without it." }), true);
+  assert.equal(isRuntimeProblem({ toolKind: "agent", resultPreview: "Skipped helper: limit" }), false, "agent budgets are reported from composition_limit notes");
+});
+
+test("3A.1: cycle stops map to the provider card; agent budgets are reported; partner budgets are not doubled", () => {
+  const engine = fakeEngine();
+  const { problems, general, ledger } = adapterWithAnswers(engine);
+  const note = (detail) => engine.trace.dispatchEvent(new CustomEvent("event", { detail: { phase: "note", ...detail } }));
+  note({ kind: "composition_skip", origin: "[::1]:8182", target: "http://127.0.0.1:8181/eastside_pantry", reason: "already visited in this request" });
+  note({ kind: "composition_limit", origin: "localhost:8180", agent: "provider_desk", reason: "agent call limit reached" });
+  note({ kind: "composition_limit", origin: "localhost:8180", target: "http://127.0.0.1:8181/eastside_pantry", reason: "partner limit" });
+  assert.deepEqual(problems.map(([key]) => key), ["eastside_pantry"]);
+  assert.ok(problems[0][1].startsWith("Stopped a loop: http://127.0.0.1:8181/eastside_pantry was already visited"));
+  assert.deepEqual(general, ["provider_desk: Over budget: agent call limit reached."]);
+  assert.equal(ledger.problems, 2, "a partner-call budget note is not reported twice (its tool result already is)");
+});
+
+test("3A.1 B3: a new message clears problems; a repeated-call skip after an answer becomes a note", async () => {
+  const inputs = await import("../js/plan-inputs.js");
+  inputs.clearPlanInputs();
+  inputs.recordProviderProblem("eastside_pantry", "Error from tool 'eastside_pantry': old");
+  inputs.recordGeneralProblem("denied_net: old");
+  inputs.startMessage();
+  assert.deepEqual(inputs.publicInputs().problems, {});
+  assert.deepEqual(inputs.publicInputs().general, []);
+  inputs.recordProviderAnswer("eastside_pantry", "Slots on Tuesday.");
+  inputs.recordProviderProblem("eastside_pantry", "Skipped Eastside Community Pantry: already consulted.");
+  const plan = buildPlan({}, inputs.publicInputs()).providers[0];
+  assert.equal(plan.problem, "", "the answer is not replaced by a later skip");
+  assert.equal(plan.providerSays, "Slots on Tuesday.");
+  assert.ok(plan.note.startsWith("Skipped"));
+  inputs.startMessage();
+  inputs.recordProviderProblem("eastside_pantry", "The user declined to contact 127.0.0.1:8181.");
+  assert.equal(buildPlan({}, inputs.publicInputs()).providers[0].problem.startsWith("The user declined"), true, "in a new message, a failure is a problem again");
+  assert.equal(buildPlan({}, inputs.publicInputs()).providers[0].providerSays, "Slots on Tuesday.", "the last answer is still shown");
+  inputs.clearPlanInputs();
+});
+
+test("3A.1 B1/B7: privacy blocks and safety refusals are counted apart; one host is one group", () => {
+  const ledger = new Ledger();
+  ledger.block({ guard: "G3 fetch guard", origin: "http://127.0.0.1:8791", reason: "x", category: "privacy" });
+  ledger.block({ guard: "Redirect guard", origin: "http://127.0.0.1:8184", reason: "y", category: "safety" });
+  ledger.consent({ origin: "127.0.0.1:8181", label: "Pantry", requestText: "Slots?", decision: "allow" });
+  ledger.request({ url: "http://127.0.0.1:8181/agent-manifest.json", method: "GET", bytes: 0 });
+  assert.equal(ledger.privacyBlocked, 1);
+  assert.equal(ledger.safetyRefused, 1);
+  assert.equal(ledger.summaryText(), "Outgoing requests checked against Your details: 2. Blocked because they contained your details: 1. Refused for safety (redirects): 1. Problems: 0.");
+  assert.deepEqual([...ledger.byOrigin().keys()], ["127.0.0.1:8791", "127.0.0.1:8184", "127.0.0.1:8181"]);
+  assert.match(Ledger.describe(ledger.entries[1]), /^REFUSED by Redirect guard/);
+  assert.match(Ledger.describe(ledger.entries[0]), /^BLOCKED by G3 fetch guard \(it contained your details\)/);
+});
+
+test("3A.1 B4: a redirect from the AI provider is refused with its own message, never followed", async () => {
+  const seen = [];
+  const target = {
+    location: { origin: PAGE },
+    Request: Request,
+    fetch: async (request) => {
+      seen.push(request.redirect);
+      return new Response(null, { status: 307, headers: { Location: "https://elsewhere.example/v1" } });
+    },
+  };
+  const ledger = new Ledger();
+  installFetchGuard({ tokens: () => [], ledger: ledger, target: target, aiProviderOrigin: () => "http://router.example" });
+  await assert.rejects(target.fetch("http://router.example/v1/chat/completions", { method: "POST", body: "{}" }), /your AI provider address http:\/\/router\.example redirected/);
+  await assert.rejects(target.fetch("http://peer.example/agent-manifest.json"), /redirected this request to another address/);
+  assert.deepEqual(seen, ["manual", "manual"], "no exemption: neither is followed");
+  assert.equal(ledger.safetyRefused, 2);
+  assert.equal(ledger.privacyBlocked, 0, "a redirect is not reported as a privacy block");
+});
+
+test("3A.1: the frame policy allows exactly this site and the approved providers", async () => {
+  const html = await read("index.html");
+  const manifest = JSON.parse(await read("agent-manifest.json"));
+  const csp = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/);
+  assert.ok(csp, "the navigator declares a Content-Security-Policy");
+  const frameSrc = csp[1].split(";").map((d) => d.trim()).find((d) => d.startsWith("frame-src"));
+  assert.deepEqual(frameSrc.split(/\s+/).slice(1).sort(), ["'self'", ...PROVIDERS.map((p) => p.origin)].sort());
+  assert.deepEqual([...manifest.allowed_peers].sort(), PROVIDERS.map((p) => p.origin).sort());
 });

@@ -16,7 +16,6 @@ import { ScriptedModel } from "./scripted_model.mjs";
 
 const NETWORK_NAME = "eastside_pantry";
 const READ_ACTION = "get_pantry_state";
-const WRITE_ACTION = "fill_request_form";
 const IRREVERSIBLE_ACTION = "request_pickup";
 // The page's address in these tests. The DOM stand-in below uses it too: site.js gives
 // its own dialog only to actions from the page's origin.
@@ -42,6 +41,7 @@ requestForm.elements.household.value = "1";
 const { registerActions } = await import("../site-actions.js");
 // site.js boots the runtime only in a browser. Here it gives the dialog's words.
 const { AssistantMount } = await import("../site.js");
+const { App } = await import("../js/app.js");
 // All tests in this file share this one page and run in order, as in one browser tab.
 // Give each test its own data, and compare with the state it read at the start.
 
@@ -519,37 +519,30 @@ class AgentifiedSiteTest {
   }
 
   /**
-   * The write tool changes the state at once, and the schema refuses an ID that is not in
-   * the catalog without changing anything.
+   * Phase 3A (MVP §3.1, §5): the model has no write tool on this page. The pinned runtime
+   * asks the visitor to confirm only "irreversible" actions (runtime/runner.js), so every
+   * page action the model can call must be a read or an irreversible action, and the
+   * irreversible one is offered only when a confirmation handler exists.
    */
-  static async testWriteActionChangesState() {
+  static async testNoModelCallableWrite() {
     const loaded = await AgentifiedSiteTest.load();
     const registry = await AgentifiedSiteTest.registry();
+    const local = [...registry.entries.values()].filter((entry) => entry.availability === "local-only");
+    assert.ok(local.length >= 2, "the page registers its actions");
+    for (const entry of local) {
+      assert.ok(["read", "irreversible"].includes(entry.effect), `${entry.name} is "${entry.effect}": the runtime would run it with no confirmation`);
+    }
+    assert.ok(!loaded.manifest.actions.agentTools.includes("fill_request_form"), "fill_request_form is not a model tool");
     const ctx = AgentifiedSiteTest.context(loaded, registry, new ScriptedModel([]), AgentifiedSiteTest.approve);
-    const entry = await AgentifiedSiteTest.tool(loaded, ctx, WRITE_ACTION);
-    const before = await AgentifiedSiteTest.readState(registry);
-    AgentifiedSiteTest.clearFocus();
-    const receipt = await dispatchToolCall(ctx, entry, {
-      slotId: "wed-pm",
-      householdSize: 4,
-    }, null, []);
-    assert.equal(receipt.status, "succeeded");
-    assert.notEqual(receipt.result.ok, false, receipt.result.reason);
-    // The visitor may be typing in the chat, so only the page's own handlers move focus.
-    assert.deepEqual(AgentifiedSiteTest.focusedIds(), [], `website_${WRITE_ACTION} moved focus.`);
-    const after = await AgentifiedSiteTest.readState(registry);
-    assert.notDeepEqual(after, before);
-    assert.deepEqual(after.requestForm, { slotId: "wed-pm", householdSize: 4 });
-    assert.equal(document.getElementById("slot").value, "wed-pm");
-    assert.equal(document.getElementById("household").value, "4");
-    // Filling the form sends nothing: no simulated request was made.
-    assert.deepEqual(after.slots, before.slots);
-    assert.equal(after.latestSimulatedRequest, before.latestSimulatedRequest);
-    await assert.rejects(dispatchToolCall(ctx, entry, {
-      slotId: "no-such-id",
-      householdSize: 1,
-    }, null, []), /Invalid arguments/);
-    assert.deepEqual(await AgentifiedSiteTest.readState(registry), after);
+    const { toolByName } = await buildToolTable(ctx, loaded.network.getAgentSpec(loaded.network.findFrontMan()), [], null);
+    for (const [name, tool] of toolByName) {
+      if (tool.kind === "website") {
+        const entry = registry.entries.get(tool.ref);
+        assert.notEqual(entry.effect, "write", `${name} is a write the runtime would not confirm`);
+      }
+    }
+    // The page's own form still works for people: filling it is not a model action.
+    assert.equal(typeof App.page.fillRequestForm, "function");
   }
 
   /**
@@ -760,11 +753,8 @@ class AgentifiedSiteTest {
     const plan = [
       ...registry.prepare({
         kind: "action",
-        action: AgentifiedSiteTest.ref(registry, WRITE_ACTION),
-        arguments: {
-          slotId: "tue-am",
-          householdSize: 1,
-        },
+        action: AgentifiedSiteTest.ref(registry, READ_ACTION),
+        arguments: {},
       }),
       ...registry.prepare({
         kind: "action",
@@ -794,15 +784,15 @@ class AgentifiedSiteTest {
     const bundles = [
       [
         {
-          action: WRITE_ACTION,
+          action: READ_ACTION,
           origin: BASE,
-          effect: "write",
+          effect: "read",
           arguments: {},
         },
         {
-          action: WRITE_ACTION,
+          action: READ_ACTION,
           origin: BASE,
-          effect: "write",
+          effect: "read",
           arguments: {},
         },
       ],
@@ -983,7 +973,7 @@ test("network is valid, has no demo mode and keeps its grounding and partner rul
 test("agentTools are local-only page actions or shared bridge actions, with no TODO left", AgentifiedSiteTest.testActionsMatchManifest);
 test("a shared write lists exact callers, never \"*\"", AgentifiedSiteTest.testSharedWritesListExactCallers);
 test("front agent reads page state through a website tool", AgentifiedSiteTest.testReadActionRunsAsTool);
-test("the write tool changes the state and refuses an unknown ID", AgentifiedSiteTest.testWriteActionChangesState);
+test("Phase 3A: the model has no write tool; every model action is read or confirmed irreversible", AgentifiedSiteTest.testNoModelCallableWrite);
 test("irreversible action needs confirmation and a decline changes nothing", AgentifiedSiteTest.testIrreversibleActionNeedsConfirmation);
 test("each irreversible action has its own dialog words", AgentifiedSiteTest.testDialogWordsAreFilledIn);
 test("the page has no template text left", AgentifiedSiteTest.testAssistantSectionIsFilledIn);

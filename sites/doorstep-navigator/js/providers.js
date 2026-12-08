@@ -23,3 +23,13 @@ export const PROVIDERS = Object.freeze([
 export function providerFor(base, network) {
   return PROVIDERS.find((provider) => provider.origin === base && provider.networkUrl.endsWith(`/${network}`));
 }
+
+/**
+ * Find the provider whose network URL is exactly this one.
+ *
+ * :param url: A network URL, such as a cycle target from the runtime trace.
+ * :return: The provider, or undefined.
+ */
+export function providerByUrl(url) {
+  return PROVIDERS.find((provider) => provider.networkUrl === String(url || ""));
+}

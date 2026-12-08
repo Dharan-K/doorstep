@@ -72,8 +72,7 @@
     "module": "./site-actions.js",
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
-      "get_service_categories",
-      "add_provider_answer"
+      "get_service_categories"
     ]
   }
 }

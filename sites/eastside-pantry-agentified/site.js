@@ -189,6 +189,9 @@ export class AssistantMount {
       details: details,
       refusal: details.refusal,
       exact: `${item.action} on ${item.origin} (${item.effect})\n${JSON.stringify(item.arguments, null, 2)}`,
+      // Phase 3A (MVP §3.1): the visitor sees where the action runs, from the runtime's own
+      // confirmation payload, not from the model.
+      destination: item.origin,
     };
   }
 
@@ -234,10 +237,16 @@ export class AssistantMount {
     heading.autofocus = true;
     const sentence = document.createElement("p");
     sentence.textContent = content.sentence;
-    dialog.append(heading, sentence);
+    // MVP §3.1: show the destination and the exact arguments before the action runs.
+    const destination = document.createElement("p");
+    destination.className = "assistant-destination";
+    destination.textContent = `Runs on: ${content.destination}`;
+    dialog.append(heading, sentence, destination);
     const exact = document.createElement("details");
+    // Always open: the exact call is part of what the visitor confirms, not a hidden extra.
+    exact.open = true;
     const exactLabel = document.createElement("summary");
-    exactLabel.textContent = "Technical details";
+    exactLabel.textContent = "Exact action and arguments";
     const exactText = document.createElement("pre");
     exactText.textContent = content.exact;
     exact.append(exactLabel, exactText);
@@ -252,9 +261,6 @@ export class AssistantMount {
         list.append(term, description);
       }
       dialog.append(list);
-    } else {
-      // Without readable details, open the exact call, so the visitor still sees it.
-      exact.open = true;
     }
     const confirmButton = document.createElement("button");
     confirmButton.textContent = content.confirm;

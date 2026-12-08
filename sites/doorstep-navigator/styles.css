@@ -45,4 +45,9 @@ button.secondary { background: #fff; color: var(--brand-dark); border: 1px solid
 .ledger-summary { font-weight: 600; }
 .ledger-origin summary { cursor: pointer; overflow-wrap: anywhere; }
 .ledger-blocked { color: var(--no); font-weight: 600; }
+.ledger-problem { color: var(--no); }
+.provider-problem { color: var(--no); font-weight: 600; border-left: 3px solid var(--no); padding-left: 8px; }
 .ledger-origin li { overflow-wrap: anywhere; }
+.plan-problems, .ledger-stops { border: 2px solid var(--no); border-radius: 8px; padding: 8px 12px; margin-bottom: 12px; color: var(--no); }
+.plan-problems-title, .ledger-stops-title { font-weight: 700; margin: 0 0 4px; }
+.provider-note { color: var(--muted); border-left: 3px solid var(--line); padding-left: 8px; }

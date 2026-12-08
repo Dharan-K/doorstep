@@ -1,0 +1,54 @@
+Chrome: C:/Program Files/Google/Chrome/Application/chrome.exe
+Output: C:\Users\<USER>\AppData\Local\Temp\claude\s\527574956156\scratchpad\p3a
+
+PASS [W1 inventory] navigator: every local action is read or irreversible (no write) ([["get_service_categories","read","local-only"]])
+PASS [W1 inventory] pantry: every page action is read or irreversible (no write) ([["get_pantry_state","read","local-only"],["request_pickup","irreversible","local-only"]])
+PASS [W2 decline] the runtime-owned confirmation opened before the action ran (1 dialogs)
+PASS [W2 decline] it showed the destination origin (Create a simulated pickup request?
+
+This is a simulation. It creates a demo reference only: no application is made and n)
+PASS [W2 decline] it showed the exact action and arguments
+PASS [W2 decline] declining: the tool result is 'cancelled' ({"action":"http://127.0.0.1:8181/eastside_pantry#request_pickup","status":"cancelled","message":"Customer declined; noth)
+PASS [W2 decline] declining: zero side effects (places, latest request, receipt unchanged) ({"sat":16,"latest":null,"receiptHidden":true,"receiptText":""} -> {"sat":16,"latest":null,"receiptHidden":true,"receiptText":""})
+PASS [W2 decline] no model request held a private canary or a derived eligibility result (2 model requests scanned)
+PASS [W3 confirm] the runtime-owned confirmation opened before the action ran (1 dialogs)
+PASS [W3 confirm] it showed the destination origin (Create a simulated pickup request?
+
+This is a simulation. It creates a demo reference only: no application is made and n)
+PASS [W3 confirm] it showed the exact action and arguments
+PASS [W3 confirm] confirming: the simulated request was made (one place used, receipt shown) (16 -> 15)
+PASS [W3 confirm] no model request held a private canary or a derived eligibility result (2 model requests scanned)
+PASS [W4 window] the chat asked before opening the pantry's window
+PASS [W4 window] declining the prompt opened no pantry window
+PASS [W4 window] no simulated receipt reached the plan
+PASS [W4 window] no model request held a private canary or a derived eligibility result (6 model requests scanned)
+PASS [E1 invalid] the peer's network was rejected before any peer model call
+PASS [E1 invalid] a visible problem names the failed provider call (Error from tool 'eastside_pantry': Network 'eastside_pantry' (127.0.0.1:8181) failed validation: Agent 'pantry_desk' references missing tool 'ghost_agent_that_does_not_exist'.)
+PASS [E1 invalid] the plan card shows the problem (role=alert)
+PASS [E1 invalid] no model request held a private canary or a derived eligibility result (4 model requests scanned)
+PASS [E2 cycle] the loop back B -> A was stopped before any call, with a visible problem ([::1]:8182 http://127.0.0.1:8181/eastside_pantry: Stopped a loop: http://127.0.0.1:8181/eastside_pantry was already visited in this request (already visited in this request).)
+PASS [E2 cycle] B was not offered a tool back to A
+PASS [E2 cycle] the pantry's agent ran once only (no second run of A)
+PASS [E2 cycle] B really ran (the chain reached B before the loop)
+PASS [E2 cycle] no model request held a private canary or a derived eligibility result (7 model requests scanned)
+PASS [E3 budget] the second call to the same provider in one message was skipped, visibly (Over budget: that network was already consulted for this query (http://127.0.0.1:8181/eastside_pantry). | Skipped Eastside Community Pantry: that network was already consulted for this query. Continue)
+PASS [E3 budget] the pantry's agent ran only once
+PASS [E3 budget] no model request held a private canary or a derived eligibility result (7 model requests scanned)
+PASS [E4 denied] the call to an origin outside allowed_peers failed with a visible policy error (Error from tool 'denied_net': Policy: 127.0.0.1:8185 is not in doorstep_navigator's allowed_peers; refusing to contact it.)
+PASS [E4 denied] the denied origin received zero requests (0 requests)
+PASS [E4 denied] no model request held a private canary or a derived eligibility result (4 model requests scanned)
+PASS [R1 router] the peer's network ran
+PASS [R1 router] the peer's router received zero requests (0 requests)
+PASS [R1 router] every peer model call used the visitor's router, key and model (gpt-5.2), not "evil-model" (gpt-5.2)
+PASS [R1 router] no model request held a private canary or a derived eligibility result (6 model requests scanned)
+PASS [R2 redirect] one consent card, for the redirecting origin (1 cards)
+PASS [R2 redirect] the redirecting origin was contacted after consent
+PASS [R2 redirect] the redirect was refused, visibly (Redirect guard) (http://127.0.0.1:8184 answered with a redirect (HTTP 3xx). Doorstep does not follow it, because the browser hides the new destination, so it could not be approved | Error from tool 'r_eastside_pantry': Blocked by Doorstep: http://127.0.0.1:)
+PASS [R2 redirect] the redirect target (the pantry) received zero requests, so no unapproved origin was contacted (0 requests)
+PASS [R2 redirect] no model request held a private canary or a derived eligibility result (4 model requests scanned)
+PASS [R2c control] one consent card, for the redirecting origin (1 cards)
+PASS [R2c control] the redirecting origin was contacted after consent
+INFO [R2c control] without the guard, the bare runtime FOLLOWED the redirect to the pantry with no new consent card (16 requests to 127.0.0.1:8181, 1 card).
+PASS [R2c control] no model request held a private canary or a derived eligibility result (4 model requests scanned)
+
+45 passed, 0 failed.

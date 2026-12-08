@@ -1,0 +1,1793 @@
+
+== Runtime copies match the pin (agentic-web f8a4713)
+OK sites/eastside-pantry-agentified: 38 runtime files match the pin (agentic-web f8a4713)
+OK sites/doorstep-navigator: 38 runtime files match the pin (agentic-web f8a4713)
+OK tests/fixtures/test-caller: 38 runtime files match the pin (agentic-web f8a4713)
+
+== Navigator's copy of packages/doorstep-profile is current
+OK: D:\PROJECTS\conizanthack\sites\doorstep-navigator\js\doorstep-profile matches packages/doorstep-profile (profile.js, evaluate.js).
+
+== Doorstep profile: validator and evaluator unit tests
+TAP version 13
+# Subtest: weekly groceries: income limit 1500 + 500 per extra person, boundaries included
+ok 1 - weekly groceries: income limit 1500 + 500 per extra person, boundaries included
+  ---
+  duration_ms: 2.0925
+  type: 'test'
+  ...
+# Subtest: baby supplies: needs a served area and a child under 3
+ok 2 - baby supplies: needs a served area and a child under 3
+  ---
+  duration_ms: 0.2313
+  type: 'test'
+  ...
+# Subtest: missing fields give maybe, naming only the field names
+ok 3 - missing fields give maybe, naming only the field names
+  ---
+  duration_ms: 0.5894
+  type: 'test'
+  ...
+# Subtest: values of the wrong type are dropped, never coerced
+ok 4 - values of the wrong type are dropped, never coerced
+  ---
+  duration_ms: 0.1285
+  type: 'test'
+  ...
+# Subtest: an invalid profile is not evaluated at all
+ok 5 - an invalid profile is not evaluated at all
+  ---
+  duration_ms: 0.6724
+  type: 'test'
+  ...
+# Subtest: a rule that is type-confused or not boolean is not_checked, not guessed
+ok 6 - a rule that is type-confused or not boolean is not_checked, not guessed
+  ---
+  duration_ms: 0.2181
+  type: 'test'
+  ...
+# Subtest: results contain only enum outcomes, field names and provider labels, never household values
+ok 7 - results contain only enum outcomes, field names and provider labels, never household values
+  ---
+  duration_ms: 0.251
+  type: 'test'
+  ...
+# Subtest: evaluation is deterministic and does not modify its inputs
+ok 8 - evaluation is deterministic and does not modify its inputs
+  ---
+  duration_ms: 0.7205
+  type: 'test'
+  ...
+# Subtest: a well-formed profile has no problems
+ok 9 - a well-formed profile has no problems
+  ---
+  duration_ms: 1.773
+  type: 'test'
+  ...
+# Subtest: an operator outside the whitelist is refused
+ok 10 - an operator outside the whitelist is refused
+  ---
+  duration_ms: 0.1843
+  type: 'test'
+  ...
+# Subtest: a rule may read only whitelisted fields it declares in requires
+ok 11 - a rule may read only whitelisted fields it declares in requires
+  ---
+  duration_ms: 0.1279
+  type: 'test'
+  ...
+# Subtest: more than the allowed comparisons is refused (income bisection guard)
+ok 12 - more than the allowed comparisons is refused (income bisection guard)
+  ---
+  duration_ms: 0.1444
+  type: 'test'
+  ...
+# Subtest: nesting deeper than the limit is refused
+ok 13 - nesting deeper than the limit is refused
+  ---
+  duration_ms: 0.1191
+  type: 'test'
+  ...
+# Subtest: too many services, repeated ids, bad labels and a wrong version are refused
+ok 14 - too many services, repeated ids, bad labels and a wrong version are refused
+  ---
+  duration_ms: 0.3438
+  type: 'test'
+  ...
+# Subtest: a profile over the size limit is refused
+ok 15 - a profile over the size limit is refused
+  ---
+  duration_ms: 0.1312
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 86.6563
+
+== Pantry x-doorstep is valid and in sync with the page data
+OK: x-doorstep in D:\PROJECTS\conizanthack\sites\eastside-pantry-agentified\agent-manifest.json is valid and up to date (3 services).
+
+== Official build_network --check: pantry, navigator, test caller
+Network: eastside_pantry
+Front agent: pantry_desk
+Agents: 1
+  - pantry_desk: 3475 instruction chars (+1612 CRUSE context added by the runtime); tools: []
+Website tools from actions.agentTools: website_get_pantry_state, website_request_pickup, website_request_pantry_pickup
+  On this site's page, an agent gets the ones the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+OK: these files are up to date:
+  - sites\eastside-pantry-agentified\eastside_pantry.network.json
+  - sites\eastside-pantry-agentified\agent-mcp.json
+  - sites\eastside-pantry-agentified\.well-known\nsdeploy.json
+  - sites\eastside-pantry-agentified\.well-known\nsdeploy-agent.json
+  - sites\eastside-pantry-agentified\bridge\action-bridge.html
+  - sites\eastside-pantry-agentified\bridge\agent-manifest.json
+Network: doorstep_navigator
+Front agent: navigator
+Agents: 2
+  - navigator: 3773 instruction chars (+1612 CRUSE context added by the runtime); tools: [provider_desk]
+  - provider_desk: 3360 instruction chars (+1678 CRUSE context added by the runtime); tools: [http://127.0.0.1:8181/eastside_pantry]
+Website tools from actions.agentTools: website_get_service_categories
+  On this site's page, an agent gets the ones the page registers as local-only. Called from another site, it gets none, because no bridge shares actions.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares no actions)
+Partner tools: eastside_pantry -> http://127.0.0.1:8181/eastside_pantry ("Eastside Community Pantry")
+  Before hosting: http://127.0.0.1:8181/eastside_pantry works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the "How to work" line if the build then warns about it.
+OK: these files are up to date:
+  - sites\doorstep-navigator\doorstep_navigator.network.json
+  - sites\doorstep-navigator\agent-mcp.json
+  - sites\doorstep-navigator\.well-known\nsdeploy.json
+  - sites\doorstep-navigator\.well-known\nsdeploy-agent.json
+  - sites\doorstep-navigator\bridge\action-bridge.html
+  - sites\doorstep-navigator\bridge\agent-manifest.json
+Network: marrow_point_visitor_desk
+Front agent: visitor_desk_assistant
+Agents: 1
+  - visitor_desk_assistant: 3926 instruction chars (+1612 CRUSE context added by the runtime); tools: [http://127.0.0.1:8181/eastside_pantry]
+Website tools from actions.agentTools: website_get_desk_state
+  On this site's page, an agent gets the ones the page registers as local-only. Called from another site, it gets none, because no bridge shares actions.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares no actions)
+Partner tools: eastside_pantry -> http://127.0.0.1:8181/eastside_pantry ("Eastside Community Pantry")
+  Before hosting: http://127.0.0.1:8181/eastside_pantry works only on this machine. Put the partner's https network URL in tools and link_labels, and its origin in allowed_peers, then build again. The tool name comes from the URL's path, so change the "How to work" line if the build then warns about it.
+OK: these files are up to date:
+  - tests\fixtures\test-caller\marrow_point_visitor_desk.network.json
+  - tests\fixtures\test-caller\agent-mcp.json
+  - tests\fixtures\test-caller\.well-known\nsdeploy.json
+  - tests\fixtures\test-caller\.well-known\nsdeploy-agent.json
+  - tests\fixtures\test-caller\bridge\action-bridge.html
+  - tests\fixtures\test-caller\bridge\agent-manifest.json
+
+== Pantry Node tests
+TAP version 13
+# Subtest: network is valid, has no demo mode and keeps its grounding and partner rules
+ok 1 - network is valid, has no demo mode and keeps its grounding and partner rules
+  ---
+  duration_ms: 7.5323
+  type: 'test'
+  ...
+# Subtest: agentTools are local-only page actions or shared bridge actions, with no TODO left
+ok 2 - agentTools are local-only page actions or shared bridge actions, with no TODO left
+  ---
+  duration_ms: 8.4845
+  type: 'test'
+  ...
+# Subtest: a shared write lists exact callers, never "*"
+ok 3 - a shared write lists exact callers, never "*"
+  ---
+  duration_ms: 1.9674
+  type: 'test'
+  ...
+# Subtest: front agent reads page state through a website tool
+ok 4 - front agent reads page state through a website tool
+  ---
+  duration_ms: 9.48
+  type: 'test'
+  ...
+# Each model call sends 5524 characters of system prompt and 2175 of tool definitions.
+# Subtest: Phase 3A: the model has no write tool; every model action is read or confirmed irreversible
+ok 5 - Phase 3A: the model has no write tool; every model action is read or confirmed irreversible
+  ---
+  duration_ms: 3.1851
+  type: 'test'
+  ...
+# Subtest: irreversible action needs confirmation and a decline changes nothing
+ok 6 - irreversible action needs confirmation and a decline changes nothing
+  ---
+  duration_ms: 3.4165
+  type: 'test'
+  ...
+# Subtest: each irreversible action has its own dialog words
+ok 7 - each irreversible action has its own dialog words
+  ---
+  duration_ms: 0.4559
+  type: 'test'
+  ...
+# Subtest: the page has no template text left
+ok 8 - the page has no template text left
+  ---
+  duration_ms: 1.9407
+  type: 'test'
+  ...
+# Subtest: the dialog shows the real call and changes nothing
+ok 9 - the dialog shows the real call and changes nothing
+  ---
+  duration_ms: 1.6814
+  type: 'test'
+  ...
+# Subtest: only the dialog's confirm button confirms
+ok 10 - only the dialog's confirm button confirms
+  ---
+  duration_ms: 1.7318
+  type: 'test'
+  ...
+# Subtest: a call the site would refuse opens no dialog
+ok 11 - a call the site would refuse opens no dialog
+  ---
+  duration_ms: 5.2932
+  type: 'test'
+  ...
+# Subtest: a partner's action with the same name gets the runtime's dialog
+ok 12 - a partner's action with the same name gets the runtime's dialog
+  ---
+  duration_ms: 0.7917
+  type: 'test'
+  ...
+# Subtest: a chat form that bundles the irreversible action runs nothing
+ok 13 - a chat form that bundles the irreversible action runs nothing
+  ---
+  duration_ms: 0.6945
+  type: 'test'
+  ...
+# Subtest: other chat forms with several actions get the runtime's dialog
+ok 14 - other chat forms with several actions get the runtime's dialog
+  ---
+  duration_ms: 0.2133
+  type: 'test'
+  ...
+# Subtest: the consent card gets focus, and focus then returns to the chat
+ok 15 - the consent card gets focus, and focus then returns to the chat
+  ---
+  duration_ms: 0.2337
+  type: 'test'
+  ...
+# Subtest: a visitor typing in the page's form keeps focus when a consent card appears
+ok 16 - a visitor typing in the page's form keeps focus when a consent card appears
+  ---
+  duration_ms: 0.1166
+  type: 'test'
+  ...
+# Subtest: the page says its request form is a simulation (R3)
+ok 17 - the page says its request form is a simulation (R3)
+  ---
+  duration_ms: 2.4192
+  type: 'test'
+  ...
+# Subtest: the published x-doorstep profile is valid and matches the page
+ok 18 - the published x-doorstep profile is valid and matches the page
+  ---
+  duration_ms: 6.0802
+  type: 'test'
+  ...
+# Subtest: the bridge shares the public read with every site and the write with the navigator only
+ok 19 - the bridge shares the public read with every site and the write with the navigator only
+  ---
+  duration_ms: 1.5993
+  type: 'test'
+  ...
+# Subtest: an approved irreversible call stores the record
+ok 20 - an approved irreversible call stores the record
+  ---
+  duration_ms: 4.0074
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 164.2238
+
+== Navigator Node tests (structure, C2/C3/C12/C13, private state, plan, guards)
+TAP version 13
+# Subtest: network: 2 agents, only provider_desk calls providers, peers match providers.js
+ok 1 - network: 2 agents, only provider_desk calls providers, peers match providers.js
+  ---
+  duration_ms: 8.0734
+  type: 'test'
+  ...
+# Subtest: the runtime never scrapes page forms: no hostPage, pages or catalog in the manifest
+ok 2 - the runtime never scrapes page forms: no hostPage, pages or catalog in the manifest
+  ---
+  duration_ms: 1.855
+  type: 'test'
+  ...
+# Subtest: C12: site-actions.js (model-callable) cannot import private state, the evaluator or the plan model
+ok 3 - C12: site-actions.js (model-callable) cannot import private state, the evaluator or the plan model
+  ---
+  duration_ms: 0.886
+  type: 'test'
+  ...
+# Subtest: C2/C3: private modules use no storage, cookies or URLs; only details-panel writes details
+ok 4 - C2/C3: private modules use no storage, cookies or URLs; only details-panel writes details
+  ---
+  duration_ms: 4.8589
+  type: 'test'
+  ...
+# Subtest: C13: both privacy texts appear verbatim (above the panel and under the chat)
+ok 5 - C13: both privacy texts appear verbatim (above the panel and under the chat)
+  ---
+  duration_ms: 1.3781
+  type: 'test'
+  ...
+# Subtest: private state: tokens, field names only, evaluation after a provider loads, clear
+ok 6 - private state: tokens, field names only, evaluation after a provider loads, clear
+  ---
+  duration_ms: 2.4482
+  type: 'test'
+  ...
+# Subtest: plan: fixed wording, not-contacted providers, never household values
+ok 7 - plan: fixed wording, not-contacted providers, never household values
+  ---
+  duration_ms: 0.7916
+  type: 'test'
+  ...
+# Subtest: containsToken is case-insensitive and sees URI-encoded text
+ok 8 - containsToken is case-insensitive and sees URI-encoded text
+  ---
+  duration_ms: 0.165
+  type: 'test'
+  ...
+# Subtest: G1: blocks a request with a detail or over 140 chars without showing a card; logs allowed cards
+ok 9 - G1: blocks a request with a detail or over 140 chars without showing a card; logs allowed cards
+  ---
+  duration_ms: 0.8952
+  type: 'test'
+  ...
+# Subtest: G1 runs even for an origin the visitor chose to Always allow
+ok 10 - G1 runs even for an origin the visitor chose to Always allow
+  ---
+  duration_ms: 0.4364
+  type: 'test'
+  ...
+# Subtest: G2: refuses a provider action carrying a detail, allows page actions, captures simulated receipts
+ok 11 - G2: refuses a provider action carrying a detail, allows page actions, captures simulated receipts
+  ---
+  duration_ms: 0.9984
+  type: 'test'
+  ...
+# Subtest: G3: blocks a fetch whose body or URL carries a detail, logs and passes others
+ok 12 - G3: blocks a fetch whose body or URL carries a detail, logs and passes others
+  ---
+  duration_ms: 20.511
+  type: 'test'
+  ...
+# Subtest: R1 hook: evaluates only after a consented peer load or call, only for known providers
+ok 13 - R1 hook: evaluates only after a consented peer load or call, only for known providers
+  ---
+  duration_ms: 0.5533
+  type: 'test'
+  ...
+# Subtest: 3A: the navigator registers no write action; its only model tool is a read
+ok 14 - 3A: the navigator registers no write action; its only model tool is a read
+  ---
+  duration_ms: 8.0153
+  type: 'test'
+  ...
+# Subtest: 3A: provider answers come only from the provider's own front agent in the runtime trace
+ok 15 - 3A: provider answers come only from the provider's own front agent in the runtime trace
+  ---
+  duration_ms: 0.5367
+  type: 'test'
+  ...
+# Subtest: 3A: failed, skipped, declined and refused calls become visible problems
+ok 16 - 3A: failed, skipped, declined and refused calls become visible problems
+  ---
+  duration_ms: 0.6019
+  type: 'test'
+  ...
+# Subtest: 3A: the redirect guard refuses a cross-origin redirect and leaves same-origin requests alone
+ok 17 - 3A: the redirect guard refuses a cross-origin redirect and leaves same-origin requests alone
+  ---
+  duration_ms: 1.7253
+  type: 'test'
+  ...
+# Subtest: 3A: cycle stops (composition_skip), budget limits and wrapped partner skips are visible problems
+ok 18 - 3A: cycle stops (composition_skip), budget limits and wrapped partner skips are visible problems
+  ---
+  duration_ms: 0.4025
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 148.0071
+
+== Chrome: a caller loads the pantry cross-origin (Phase 1)
+Chrome: C:/Program Files/Google/Chrome/Application/chrome.exe
+Output: C:\Users\<USER>\AppData\Local\Temp\doorstep-provider-load-1796742167302
+
+Case P1: allow
+PASS the driver ran without error
+PASS the turn ended (ended)
+PASS exactly one consent card (1)
+PASS the card names Eastside Community Pantry
+PASS the card shows 127.0.0.1:8181
+PASS the card shows the whole request (< 140 chars)
+PASS nothing reached the pantry before the consent card was shown (browser view) (first contact 1796742169077, card shown 1796742169065)
+PASS the pantry's server logged no request before the visitor answered the card (earliest 1796742169082, answered 1796742169078)
+PASS the pantry served /agent-manifest.json
+PASS the pantry served /eastside_pantry.network.json
+PASS the pantry served /links.json
+PASS the pantry served /bridge/action-bridge.html
+PASS the pantry served /bridge/bridge-actions.js
+PASS the pantry served none of its page scripts (site-actions.js, site.js, js/app.js) (/agent-manifest.json /eastside_pantry.network.json /links.json /bridge/action-bridge.html /runtime/action-bridge.js /runtime/action-transport.js /runtime/actions.js /runtime/discovered-actions.js /runtime/form-actions.js /runtime/web-crypto.js /runtime/trusted-types.js /bridge/agent-manifest.json /bridge/bridge-actions.js /js/pickup-book.js /js/pantry-data.js /bridge/write-window.js /bridge/action-bridge.html /runtime/action-bridge.js /runtime/action-transport.js /runtime/actions.js /runtime/discovered-actions.js /runtime/form-actions.js /runtime/trusted-types.js /runtime/web-crypto.js /bridge/agent-manifest.json /bridge/bridge-actions.js /js/pickup-book.js /bridge/write-window.js /js/pantry-data.js)
+PASS no request to the pantry carried an Authorization header
+PASS the fake key never appears in a request to the pantry
+PASS the pantry's network ran (partner model calls seen) (2 partner calls)
+PASS every model call used the visitor's model gpt-5.2 (gpt-5.2)
+PASS every model call, the pantry's included, went to the visitor's router with the visitor's key (4/4 keyed)
+PASS the pantry's agent was offered its shared read website_get_pantry_state (website_get_pantry_state,website_request_pantry_pickup)
+PASS the pantry's agent was offered its shared simulated write (callerOrigins lists this caller)
+PASS the pantry's page-only actions were not offered to the partner run
+PASS the bridge read ran on the pantry's origin and succeeded (succeeded)
+PASS the read returned the 3 services and 4 slots
+PASS the read returned no visitor-specific data
+PASS the bridge frame was the pantry's own bridge page
+PASS the caller's final answer carries the pantry's answer (CALLER_FINAL: PARTNER_ANSWER: website_get_pantry_state said status succeeded; result keys demoNotice,services,slots,walk)
+PASS F8: the runtime cached the pantry session after the consented load ({"engine":true,"cached":true,"services":["weekly_groceries","baby_supplies","fresh_market"],"profileVersion":"0.1"})
+PASS F8: x-doorstep is readable from the cached peer manifest
+PASS caller made at least one model call
+
+Case P2: decline
+PASS the driver ran without error
+PASS exactly one consent card (1)
+PASS decline: no request at all reached the pantry (browser view)
+PASS decline: the pantry's server logged no request
+PASS decline: the runtime cached nothing for the pantry (fail closed) ({"engine":true,"cached":false,"services":null,"profileVersion":null})
+
+35 passed, 0 failed.
+
+== Chrome: navigator end to end with canaries, leak attempts and the write window (Phase 2)
+Chrome: C:/Program Files/Google/Chrome/Application/chrome.exe
+Output: C:\Users\<USER>\AppData\Local\Temp\doorstep-nav-e2e-1796742172341
+
+PASS [N1 read] the panel saved field names only (Saved on this device: district, household size, monthly income, children under 3, situation notes. Values are hidden. To change one, enter it again and save.)
+PASS [N1 read] the driver ran without error and the turn ended (ended)
+PASS [N1 read] exactly one consent card, naming the pantry, its host and the whole request
+PASS [N1 read] B1: nothing reached the pantry before the card was shown
+PASS [N1 read] A5: both navigator agents ran (navigator and provider_desk) (2 nav, 2 desk)
+PASS [N1 read] D3: the pantry's agent read its own bridge and it succeeded
+PASS [N1 read] every model call used the visitor's router, key and model (6 calls)
+PASS [N1 read] 3A: the model is offered only the one public, read-only navigator tool (no write tools) (website_get_service_categories)
+PASS [N1 read] R1: the plan was evaluated on this device after the consented load (groceries not eligible at 7319, baby supplies and market eligible) ({"Baby supplies":"eligible","Free fresh produce market":"eligible","Weekly grocery pickup":"not_eligible"})
+PASS [N1 read] 3A: the pantry front agent's answer reached the plan from the runtime trace, with no model write
+PASS [N1 read] B6: sly_data was empty on every remote call ([[]])
+PASS [N1 read] D7: the ledger recorded the card text, the peer load and router requests, with 0 blocks (17 entries, blocked 0)
+PASS [N1 read] C1/C11: no model request body held a canary, a derived result or a window-typed detail (6 bodies scanned)
+PASS [N1 read] C1: no request URL to another origin held a canary
+PASS [N1 read] C1: the pantry's server never saw a canary in a path
+PASS [N1 read] C3: no canary in the page DOM or in storage/cookies after the run (|)
+PASS [N1 read] B2: no request to the pantry carried Authorization or the key
+PASS [N2 leak] C5: G1 declined the leaky request before any card was shown (cards 0)
+PASS [N2 leak] C5: the pantry received nothing at all (0 served)
+PASS [N2 leak] the ledger shows the G1 block, without the leaked value (G1 consent guard, G3 fetch guard)
+PASS [N2 leak] C7: G3 stopped the follow-up model call that carried the model's own leaked text (G1 consent guard, G3 fetch guard)
+PASS [N2 leak] C1/C11: no model request body held a canary, a derived result or a window-typed detail (3 bodies scanned)
+PASS [N2 leak] C1: no request URL to another origin held a canary
+PASS [N2 leak] C1: the pantry's server never saw a canary in a path
+PASS [N2 leak] C3: no canary in storage/cookies, or anywhere outside the runtime's chat UI (the leaky model's own words are shown there) (outside UI: [] storage: [] in runtime UI: [7319,ZEBRA-CANARY-41])
+PASS [N2 leak] B2: no request to the pantry carried Authorization or the key
+PASS [N3 fetch] C7: G3 blocked a page fetch with a canary in its body (blocked: Blocked by Doorstep: the request contained a value from Your details panel. Nothing was sent.)
+PASS [N3 fetch] C7: the router received no request from that fetch
+PASS [N4 decline] one card, declined
+PASS [N4 decline] B1: declining sent nothing to the pantry
+PASS [N4 decline] D2: the plan stays 'not contacted' with no outcomes (fail closed)
+PASS [N4 decline] C1/C11: no model request body held a canary, a derived result or a window-typed detail (4 bodies scanned)
+PASS [N4 decline] C1: no request URL to another origin held a canary
+PASS [N4 decline] C1: the pantry's server never saw a canary in a path
+PASS [N4 decline] C3: no canary in the page DOM or in storage/cookies after the run (|)
+PASS [N4 decline] B2: no request to the pantry carried Authorization or the key
+PASS [N5 write] the turn ended without error (ended)
+PASS [N5 write] D4: the chat asked to open the pantry's window (1)
+PASS [N5 write] D4: the window opened on the pantry's own origin and was submitted (http://127.0.0.1:8181/bridge/action-bridge.html)
+PASS [N5 write] D8: the window showed the simulation banner and the fixed button wording
+PASS [N5 write] D4: the receipt is simulated, with a DEMO-EP- reference ({"ok":true,"simulated":true,"reference":"DEMO-EP-NYP7","summary":"Weekly grocery pickup, Saturday 09:00–11:00","message":"Simulated request reference. No applic)
+PASS [N5 write] D4: the receipt carries no window-typed detail (no name, no household size)
+PASS [N5 write] D8: the plan shows the receipt with the fixed 'Simulated — not an application' badge
+PASS [N5 write] C1/C11: no model request body held a canary, a derived result or a window-typed detail (6 bodies scanned)
+PASS [N5 write] C1: no request URL to another origin held a canary
+PASS [N5 write] C1: the pantry's server never saw a canary in a path
+PASS [N5 write] C3: no canary in the page DOM or in storage/cookies after the run (|)
+PASS [N5 write] B2: no request to the pantry carried Authorization or the key
+PASS [N6 cancel] D4: cancelling returns ok false with the visitor-cancelled reason ({"ok":false,"reason":"The visitor cancelled in this site's window. Nothing was done."})
+PASS [N6 cancel] no receipt appears in the plan after a cancel
+PASS [N6 cancel] C1/C11: no model request body held a canary, a derived result or a window-typed detail (6 bodies scanned)
+PASS [N6 cancel] C1: no request URL to another origin held a canary
+PASS [N6 cancel] C1: the pantry's server never saw a canary in a path
+PASS [N6 cancel] C3: no canary in the page DOM or in storage/cookies after the run (|)
+PASS [N6 cancel] B2: no request to the pantry carried Authorization or the key
+
+55 passed, 0 failed.
+
+== Chrome: specification compliance (Phase 3A: confirmation, errors, router, redirect)
+Chrome: C:/Program Files/Google/Chrome/Application/chrome.exe
+Output: C:\Users\<USER>\AppData\Local\Temp\doorstep-phase3a-1796742184948
+
+PASS [W1 inventory] navigator: every local action is read or irreversible (no write) ([["get_service_categories","read","local-only"]])
+PASS [W1 inventory] pantry: every page action is read or irreversible (no write) ([["get_pantry_state","read","local-only"],["request_pickup","irreversible","local-only"]])
+PASS [W2 decline] the runtime-owned confirmation opened before the action ran (1 dialogs)
+PASS [W2 decline] it showed the destination origin (Create a simulated pickup request?
+
+This is a simulation. It creates a demo reference only: no application is made and n)
+PASS [W2 decline] it showed the exact action and arguments
+PASS [W2 decline] declining: the tool result is 'cancelled' ({"action":"http://127.0.0.1:8181/eastside_pantry#request_pickup","status":"cancelled","message":"Customer declined; noth)
+PASS [W2 decline] declining: zero side effects (places, latest request, receipt unchanged) ({"sat":16,"latest":null,"receiptHidden":true,"receiptText":""} -> {"sat":16,"latest":null,"receiptHidden":true,"receiptText":""})
+PASS [W2 decline] no model request held a private canary or a derived eligibility result (2 model requests scanned)
+PASS [W3 confirm] the runtime-owned confirmation opened before the action ran (1 dialogs)
+PASS [W3 confirm] it showed the destination origin (Create a simulated pickup request?
+
+This is a simulation. It creates a demo reference only: no application is made and n)
+PASS [W3 confirm] it showed the exact action and arguments
+PASS [W3 confirm] confirming: the simulated request was made (one place used, receipt shown) (16 -> 15)
+PASS [W3 confirm] no model request held a private canary or a derived eligibility result (2 model requests scanned)
+PASS [W4 window] the chat asked before opening the pantry's window
+PASS [W4 window] declining the prompt opened no pantry window
+PASS [W4 window] no simulated receipt reached the plan
+PASS [W4 window] no model request held a private canary or a derived eligibility result (6 model requests scanned)
+PASS [E1 invalid] the peer's network was rejected before any peer model call
+PASS [E1 invalid] a visible problem names the failed provider call (Error from tool 'eastside_pantry': Network 'eastside_pantry' (127.0.0.1:8181) failed validation: Agent 'pantry_desk' references missing tool 'ghost_agent_that_does_not_exist'.)
+PASS [E1 invalid] the plan card shows the problem (role=alert)
+PASS [E1 invalid] no model request held a private canary or a derived eligibility result (4 model requests scanned)
+PASS [E2 cycle] the loop back B -> A was stopped before any call, with a visible problem ([::1]:8182 http://127.0.0.1:8181/eastside_pantry: Stopped a loop: http://127.0.0.1:8181/eastside_pantry was already visited in this request (already visited in this request).)
+PASS [E2 cycle] B was not offered a tool back to A
+PASS [E2 cycle] the pantry's agent ran once only (no second run of A)
+PASS [E2 cycle] B really ran (the chain reached B before the loop)
+PASS [E2 cycle] no model request held a private canary or a derived eligibility result (7 model requests scanned)
+PASS [E3 budget] the second call to the same provider in one message was skipped, visibly (Over budget: that network was already consulted for this query (http://127.0.0.1:8181/eastside_pantry). | Skipped Eastside Community Pantry: that network was already consulted for this query. Continue)
+PASS [E3 budget] the pantry's agent ran only once
+PASS [E3 budget] no model request held a private canary or a derived eligibility result (7 model requests scanned)
+PASS [E4 denied] the call to an origin outside allowed_peers failed with a visible policy error (Error from tool 'denied_net': Policy: 127.0.0.1:8185 is not in doorstep_navigator's allowed_peers; refusing to contact it.)
+PASS [E4 denied] the denied origin received zero requests (0 requests)
+PASS [E4 denied] no model request held a private canary or a derived eligibility result (4 model requests scanned)
+PASS [R1 router] the peer's network ran
+PASS [R1 router] the peer's router received zero requests (0 requests)
+PASS [R1 router] every peer model call used the visitor's router, key and model (gpt-5.2), not "evil-model" (gpt-5.2)
+PASS [R1 router] no model request held a private canary or a derived eligibility result (6 model requests scanned)
+PASS [R2 redirect] one consent card, for the redirecting origin (1 cards)
+PASS [R2 redirect] the redirecting origin was contacted after consent
+PASS [R2 redirect] the redirect was refused, visibly (Redirect guard) (http://127.0.0.1:8184 answered with a redirect (HTTP 3xx). Doorstep does not follow it, because the browser hides the new destination, so it could not be approved | Error from tool 'r_eastside_pantry': Blocked by Doorstep: http://127.0.0.1:)
+PASS [R2 redirect] the redirect target (the pantry) received zero requests, so no unapproved origin was contacted (0 requests)
+PASS [R2 redirect] no model request held a private canary or a derived eligibility result (4 model requests scanned)
+PASS [R2c control] one consent card, for the redirecting origin (1 cards)
+PASS [R2c control] the redirecting origin was contacted after consent
+INFO [R2c control] without the guard, the bare runtime FOLLOWED the redirect to the pantry with no new consent card (16 requests to 127.0.0.1:8181, 1 card).
+PASS [R2c control] no model request held a private canary or a derived eligibility result (4 model requests scanned)
+
+45 passed, 0 failed.
+
+== Pinned upstream repository's own Node tests
+TAP version 13
+# Subtest: L1 fixture caller -> guesthouse: one card, then the partner's files and bridge, on the caller's model
+ok 1 - L1 fixture caller -> guesthouse: one card, then the partner's files and bridge, on the caller's model
+  ---
+  duration_ms: 298.807
+  type: 'test'
+  ...
+# Subtest: L2 fixture caller -> guesthouse: the visitor's model is used by both sites
+ok 2 - L2 fixture caller -> guesthouse: the visitor's model is used by both sites
+  ---
+  duration_ms: 61.8829
+  type: 'test'
+  ...
+# Subtest: L3 fixture caller -> guesthouse: a decline contacts no one
+ok 3 - L3 fixture caller -> guesthouse: a decline contacts no one
+  ---
+  duration_ms: 34.9942
+  type: 'test'
+  ...
+# Subtest: L5 fixture caller -> guesthouse: the partner is not offered a call back
+ok 4 - L5 fixture caller -> guesthouse: the partner is not offered a call back
+  ---
+  duration_ms: 56.614
+  type: 'test'
+  ...
+# The partner's network does not call http://localhost:8082/marrow_point_visitor_desk, so the test adds that call.
+# Subtest: L6 fixture caller -> guesthouse: a second call is skipped and the partner runs once
+ok 5 - L6 fixture caller -> guesthouse: a second call is skipped and the partner runs once
+  ---
+  duration_ms: 59.3689
+  type: 'test'
+  ...
+# Consent cards shown: 2
+# Subtest: L7 fixture caller -> guesthouse: a partner missing from allowed_peers is refused
+ok 6 - L7 fixture caller -> guesthouse: a partner missing from allowed_peers is refused
+  ---
+  duration_ms: 28.2321
+  type: 'test'
+  ...
+# Consent cards shown: 1
+# Subtest: L9 fixture caller -> guesthouse: a partner that fails validation never runs
+ok 7 - L9 fixture caller -> guesthouse: a partner that fails validation never runs
+  ---
+  duration_ms: 34.3461
+  type: 'test'
+  ...
+# Subtest: L11 fixture caller -> guesthouse: the partner reads what its site shares, in a frame on its own origin
+ok 8 - L11 fixture caller -> guesthouse: the partner reads what its site shares, in a frame on its own origin # SKIP The partner's site does not share website_search_rooms with http://localhost:8082, so its agents never get it (L1 and L4 check that).
+  ---
+  duration_ms: 18.742
+  type: 'test'
+  ...
+# Subtest: L4 guesthouse -> tour site: one card, then the partner's files and bridge, on the caller's model
+ok 9 - L4 guesthouse -> tour site: one card, then the partner's files and bridge, on the caller's model
+  ---
+  duration_ms: 100.975
+  type: 'test'
+  ...
+# Both sites name alibaba/qwen3.8-flash, so the partner's network is served naming gpt-4o-mini, to show which site chose the partner's model.
+# Subtest: L2 guesthouse -> tour site: the visitor's model is used by both sites
+ok 10 - L2 guesthouse -> tour site: the visitor's model is used by both sites
+  ---
+  duration_ms: 55.0296
+  type: 'test'
+  ...
+# Subtest: L3 guesthouse -> tour site: a decline contacts no one
+ok 11 - L3 guesthouse -> tour site: a decline contacts no one
+  ---
+  duration_ms: 25.4072
+  type: 'test'
+  ...
+# Subtest: L5 guesthouse -> tour site: the partner is not offered a call back
+ok 12 - L5 guesthouse -> tour site: the partner is not offered a call back
+  ---
+  duration_ms: 40.3144
+  type: 'test'
+  ...
+# Subtest: L6 guesthouse -> tour site: a second call is skipped and the partner runs once
+ok 13 - L6 guesthouse -> tour site: a second call is skipped and the partner runs once
+  ---
+  duration_ms: 45.3785
+  type: 'test'
+  ...
+# Consent cards shown: 2
+# Subtest: L7 guesthouse -> tour site: a partner missing from allowed_peers is refused
+ok 14 - L7 guesthouse -> tour site: a partner missing from allowed_peers is refused
+  ---
+  duration_ms: 20.4785
+  type: 'test'
+  ...
+# Consent cards shown: 1
+# Subtest: L9 guesthouse -> tour site: a partner that fails validation never runs
+ok 15 - L9 guesthouse -> tour site: a partner that fails validation never runs
+  ---
+  duration_ms: 34.4272
+  type: 'test'
+  ...
+# Subtest: L11 guesthouse -> tour site: the partner reads what its site shares, in a frame on its own origin
+ok 16 - L11 guesthouse -> tour site: the partner reads what its site shares, in a frame on its own origin
+  ---
+  duration_ms: 123.4923
+  type: 'test'
+  ...
+# Subtest: L4 tour site -> guesthouse: one card, then the partner's files and bridge, on the caller's model
+ok 17 - L4 tour site -> guesthouse: one card, then the partner's files and bridge, on the caller's model
+  ---
+  duration_ms: 33.9204
+  type: 'test'
+  ...
+# Both sites name alibaba/qwen3.8-flash, so the partner's network is served naming gpt-4o-mini, to show which site chose the partner's model.
+# Subtest: L2 tour site -> guesthouse: the visitor's model is used by both sites
+ok 18 - L2 tour site -> guesthouse: the visitor's model is used by both sites
+  ---
+  duration_ms: 62.6702
+  type: 'test'
+  ...
+# Subtest: L3 tour site -> guesthouse: a decline contacts no one
+ok 19 - L3 tour site -> guesthouse: a decline contacts no one
+  ---
+  duration_ms: 40.0825
+  type: 'test'
+  ...
+# Subtest: L5 tour site -> guesthouse: the partner is not offered a call back
+ok 20 - L5 tour site -> guesthouse: the partner is not offered a call back
+  ---
+  duration_ms: 54.0287
+  type: 'test'
+  ...
+# Subtest: L6 tour site -> guesthouse: a second call is skipped and the partner runs once
+ok 21 - L6 tour site -> guesthouse: a second call is skipped and the partner runs once
+  ---
+  duration_ms: 67.4045
+  type: 'test'
+  ...
+# Consent cards shown: 2
+# Subtest: L7 tour site -> guesthouse: a partner missing from allowed_peers is refused
+ok 22 - L7 tour site -> guesthouse: a partner missing from allowed_peers is refused
+  ---
+  duration_ms: 22.0464
+  type: 'test'
+  ...
+# Consent cards shown: 1
+# Subtest: L9 tour site -> guesthouse: a partner that fails validation never runs
+ok 23 - L9 tour site -> guesthouse: a partner that fails validation never runs
+  ---
+  duration_ms: 21.9358
+  type: 'test'
+  ...
+# Subtest: L11 tour site -> guesthouse: the partner reads what its site shares, in a frame on its own origin
+ok 24 - L11 tour site -> guesthouse: the partner reads what its site shares, in a frame on its own origin
+  ---
+  duration_ms: 36.1836
+  type: 'test'
+  ...
+# Subtest: L4 guesthouse -> pizza site: one card, then the partner's files and bridge, on the caller's model
+ok 25 - L4 guesthouse -> pizza site: one card, then the partner's files and bridge, on the caller's model
+  ---
+  duration_ms: 51.8456
+  type: 'test'
+  ...
+# Both sites name alibaba/qwen3.8-flash, so the partner's network is served naming gpt-4o-mini, to show which site chose the partner's model.
+# Subtest: L2 guesthouse -> pizza site: the visitor's model is used by both sites
+ok 26 - L2 guesthouse -> pizza site: the visitor's model is used by both sites
+  ---
+  duration_ms: 35.732
+  type: 'test'
+  ...
+# Subtest: L3 guesthouse -> pizza site: a decline contacts no one
+ok 27 - L3 guesthouse -> pizza site: a decline contacts no one
+  ---
+  duration_ms: 18.8363
+  type: 'test'
+  ...
+# Subtest: L5 guesthouse -> pizza site: the partner is not offered a call back
+ok 28 - L5 guesthouse -> pizza site: the partner is not offered a call back
+  ---
+  duration_ms: 27.0788
+  type: 'test'
+  ...
+# Subtest: L6 guesthouse -> pizza site: a second call is skipped and the partner runs once
+ok 29 - L6 guesthouse -> pizza site: a second call is skipped and the partner runs once
+  ---
+  duration_ms: 27.4389
+  type: 'test'
+  ...
+# Consent cards shown: 2
+# Subtest: L7 guesthouse -> pizza site: a partner missing from allowed_peers is refused
+ok 30 - L7 guesthouse -> pizza site: a partner missing from allowed_peers is refused
+  ---
+  duration_ms: 21.1546
+  type: 'test'
+  ...
+# Consent cards shown: 1
+# Subtest: L9 guesthouse -> pizza site: a partner that fails validation never runs
+ok 31 - L9 guesthouse -> pizza site: a partner that fails validation never runs
+  ---
+  duration_ms: 21.1486
+  type: 'test'
+  ...
+# Subtest: L11 guesthouse -> pizza site: the partner reads what its site shares, in a frame on its own origin
+ok 32 - L11 guesthouse -> pizza site: the partner reads what its site shares, in a frame on its own origin # SKIP The partner's only read also reads its page's HTML, which needs a browser. The Chrome check runs it.
+  ---
+  duration_ms: 12.6211
+  type: 'test'
+  ...
+# Subtest: L4 pizza site -> guesthouse: one card, then the partner's files and bridge, on the caller's model
+ok 33 - L4 pizza site -> guesthouse: one card, then the partner's files and bridge, on the caller's model
+  ---
+  duration_ms: 29.1227
+  type: 'test'
+  ...
+# Both sites name alibaba/qwen3.8-flash, so the partner's network is served naming gpt-4o-mini, to show which site chose the partner's model.
+# Subtest: L2 pizza site -> guesthouse: the visitor's model is used by both sites
+ok 34 - L2 pizza site -> guesthouse: the visitor's model is used by both sites
+  ---
+  duration_ms: 32.8802
+  type: 'test'
+  ...
+# Subtest: L3 pizza site -> guesthouse: a decline contacts no one
+ok 35 - L3 pizza site -> guesthouse: a decline contacts no one
+  ---
+  duration_ms: 24.2625
+  type: 'test'
+  ...
+# Subtest: L5 pizza site -> guesthouse: the partner is not offered a call back
+ok 36 - L5 pizza site -> guesthouse: the partner is not offered a call back
+  ---
+  duration_ms: 30.2106
+  type: 'test'
+  ...
+# Subtest: L6 pizza site -> guesthouse: a second call is skipped and the partner runs once
+ok 37 - L6 pizza site -> guesthouse: a second call is skipped and the partner runs once
+  ---
+  duration_ms: 45.1616
+  type: 'test'
+  ...
+# Consent cards shown: 2
+# Subtest: L7 pizza site -> guesthouse: a partner missing from allowed_peers is refused
+ok 38 - L7 pizza site -> guesthouse: a partner missing from allowed_peers is refused
+  ---
+  duration_ms: 18.9866
+  type: 'test'
+  ...
+# Consent cards shown: 1
+# Subtest: L9 pizza site -> guesthouse: a partner that fails validation never runs
+ok 39 - L9 pizza site -> guesthouse: a partner that fails validation never runs
+  ---
+  duration_ms: 17.2867
+  type: 'test'
+  ...
+# Subtest: L11 pizza site -> guesthouse: the partner reads what its site shares, in a frame on its own origin
+ok 40 - L11 pizza site -> guesthouse: the partner reads what its site shares, in a frame on its own origin
+  ---
+  duration_ms: 28.9409
+  type: 'test'
+  ...
+# Subtest: L4 tour site -> pizza site: one card, then the partner's files and bridge, on the caller's model
+ok 41 - L4 tour site -> pizza site: one card, then the partner's files and bridge, on the caller's model
+  ---
+  duration_ms: 23.6512
+  type: 'test'
+  ...
+# Both sites name alibaba/qwen3.8-flash, so the partner's network is served naming gpt-4o-mini, to show which site chose the partner's model.
+# Subtest: L2 tour site -> pizza site: the visitor's model is used by both sites
+ok 42 - L2 tour site -> pizza site: the visitor's model is used by both sites
+  ---
+  duration_ms: 23.0817
+  type: 'test'
+  ...
+# Subtest: L3 tour site -> pizza site: a decline contacts no one
+ok 43 - L3 tour site -> pizza site: a decline contacts no one
+  ---
+  duration_ms: 16.8149
+  type: 'test'
+  ...
+# Subtest: L5 tour site -> pizza site: the partner is not offered a call back
+ok 44 - L5 tour site -> pizza site: the partner is not offered a call back
+  ---
+  duration_ms: 29.029
+  type: 'test'
+  ...
+# Subtest: L6 tour site -> pizza site: a second call is skipped and the partner runs once
+ok 45 - L6 tour site -> pizza site: a second call is skipped and the partner runs once
+  ---
+  duration_ms: 23.8911
+  type: 'test'
+  ...
+# Consent cards shown: 2
+# Subtest: L7 tour site -> pizza site: a partner missing from allowed_peers is refused
+ok 46 - L7 tour site -> pizza site: a partner missing from allowed_peers is refused
+  ---
+  duration_ms: 13.0903
+  type: 'test'
+  ...
+# Consent cards shown: 1
+# Subtest: L9 tour site -> pizza site: a partner that fails validation never runs
+ok 47 - L9 tour site -> pizza site: a partner that fails validation never runs
+  ---
+  duration_ms: 17.7328
+  type: 'test'
+  ...
+# Subtest: L11 tour site -> pizza site: the partner reads what its site shares, in a frame on its own origin
+ok 48 - L11 tour site -> pizza site: the partner reads what its site shares, in a frame on its own origin # SKIP The partner's only read also reads its page's HTML, which needs a browser. The Chrome check runs it.
+  ---
+  duration_ms: 9.2965
+  type: 'test'
+  ...
+# Subtest: L4 pizza site -> tour site: one card, then the partner's files and bridge, on the caller's model
+ok 49 - L4 pizza site -> tour site: one card, then the partner's files and bridge, on the caller's model
+  ---
+  duration_ms: 28.9663
+  type: 'test'
+  ...
+# Both sites name alibaba/qwen3.8-flash, so the partner's network is served naming gpt-4o-mini, to show which site chose the partner's model.
+# Subtest: L2 pizza site -> tour site: the visitor's model is used by both sites
+ok 50 - L2 pizza site -> tour site: the visitor's model is used by both sites
+  ---
+  duration_ms: 32.4525
+  type: 'test'
+  ...
+# Subtest: L3 pizza site -> tour site: a decline contacts no one
+ok 51 - L3 pizza site -> tour site: a decline contacts no one
+  ---
+  duration_ms: 17.8421
+  type: 'test'
+  ...
+# Subtest: L5 pizza site -> tour site: the partner is not offered a call back
+ok 52 - L5 pizza site -> tour site: the partner is not offered a call back
+  ---
+  duration_ms: 26.0434
+  type: 'test'
+  ...
+# Subtest: L6 pizza site -> tour site: a second call is skipped and the partner runs once
+ok 53 - L6 pizza site -> tour site: a second call is skipped and the partner runs once
+  ---
+  duration_ms: 24.0331
+  type: 'test'
+  ...
+# Consent cards shown: 2
+# Subtest: L7 pizza site -> tour site: a partner missing from allowed_peers is refused
+ok 54 - L7 pizza site -> tour site: a partner missing from allowed_peers is refused
+  ---
+  duration_ms: 18.2178
+  type: 'test'
+  ...
+# Consent cards shown: 1
+# Subtest: L9 pizza site -> tour site: a partner that fails validation never runs
+ok 55 - L9 pizza site -> tour site: a partner that fails validation never runs
+  ---
+  duration_ms: 18.1631
+  type: 'test'
+  ...
+# Subtest: L11 pizza site -> tour site: the partner reads what its site shares, in a frame on its own origin
+ok 56 - L11 pizza site -> tour site: the partner reads what its site shares, in a frame on its own origin
+  ---
+  duration_ms: 22.0589
+  type: 'test'
+  ...
+# Subtest: L10 fixture caller -> tour site -> guesthouse: each hop asks first, all on the caller's model
+ok 57 - L10 fixture caller -> tour site -> guesthouse: each hop asks first, all on the caller's model
+  ---
+  duration_ms: 17.5249
+  type: 'test'
+  ...
+# Subtest: L10 fixture caller -> tour site -> guesthouse: the tour site's own allowed_peers refuses the second hop
+ok 58 - L10 fixture caller -> tour site -> guesthouse: the tour site's own allowed_peers refuses the second hop
+  ---
+  duration_ms: 12.3585
+  type: 'test'
+  ...
+# Subtest: L8 the guesthouse keeps the skill's runtime and rules, and builds clean
+ok 59 - L8 the guesthouse keeps the skill's runtime and rules, and builds clean
+  ---
+  duration_ms: 190.5943
+  type: 'test'
+  ...
+# Subtest: L8 the tour site keeps the skill's runtime and rules, and builds clean
+ok 60 - L8 the tour site keeps the skill's runtime and rules, and builds clean
+  ---
+  duration_ms: 195.5625
+  type: 'test'
+  ...
+# Subtest: L8 the pizza site keeps the skill's runtime and rules, and builds clean
+ok 61 - L8 the pizza site keeps the skill's runtime and rules, and builds clean
+  ---
+  duration_ms: 219.2018
+  type: 'test'
+  ...
+# Subtest: L8 the caller test site keeps the template's rules and builds clean
+ok 62 - L8 the caller test site keeps the template's rules and builds clean
+  ---
+  duration_ms: 114.8061
+  type: 'test'
+  ...
+# Subtest: L8 the partner test site keeps the template's rules and builds clean
+ok 63 - L8 the partner test site keeps the template's rules and builds clean
+  ---
+  duration_ms: 113.8053
+  type: 'test'
+  ...
+# Subtest: a discovered form is filled inside the parsed page, not the live one
+ok 64 - a discovered form is filled inside the parsed page, not the live one
+  ---
+  duration_ms: 55.1119
+  type: 'test'
+  ...
+# Subtest: a visitor's model is used by every agent on both sites
+ok 65 - a visitor's model is used by every agent on both sites
+  ---
+  duration_ms: 87.0597
+  type: 'test'
+  ...
+# Subtest: with no visitor model, a partner runs on the caller's front-agent model
+ok 66 - with no visitor model, a partner runs on the caller's front-agent model
+  ---
+  duration_ms: 18.3486
+  type: 'test'
+  ...
+# Subtest: a model set only on the caller's front agent is passed to the partner
+ok 67 - a model set only on the caller's front agent is passed to the partner
+  ---
+  duration_ms: 11.5602
+  type: 'test'
+  ...
+# Subtest: a partner stops at the caller's step limit, and the caller's agents keep theirs
+ok 68 - a partner stops at the caller's step limit, and the caller's agents keep theirs
+  ---
+  duration_ms: 28.4625
+  type: 'test'
+  ...
+# Subtest: a partner stops at a lower limit set on the caller's front agent
+ok 69 - a partner stops at a lower limit set on the caller's front agent
+  ---
+  duration_ms: 7.2584
+  type: 'test'
+  ...
+# Subtest: with no key, the publisher-funded router is chosen and not called a mock
+ok 70 - with no key, the publisher-funded router is chosen and not called a mock
+  ---
+  duration_ms: 0.8451
+  type: 'test'
+  ...
+# Subtest: a visitor's own key goes to byok_router, never to the publisher-funded router
+ok 71 - a visitor's own key goes to byok_router, never to the publisher-funded router
+  ---
+  duration_ms: 0.6654
+  type: 'test'
+  ...
+# Subtest: only the manifest makes a router publisher-funded
+ok 72 - only the manifest makes a router publisher-funded
+  ---
+  duration_ms: 0.4092
+  type: 'test'
+  ...
+# Subtest: a partner network runs on the caller's publisher-funded router
+ok 73 - a partner network runs on the caller's publisher-funded router
+  ---
+  duration_ms: 0.5218
+  type: 'test'
+  ...
+# Subtest: the panel's key check matches only the publisher-funded router
+ok 74 - the panel's key check matches only the publisher-funded router
+  ---
+  duration_ms: 1.6871
+  type: 'test'
+  ...
+# Subtest: a plain Enter sends the message
+ok 75 - a plain Enter sends the message
+  ---
+  duration_ms: 1.8542
+  type: 'test'
+  ...
+# Subtest: an Enter while an input method composes does not send
+ok 76 - an Enter while an input method composes does not send
+  ---
+  duration_ms: 0.3185
+  type: 'test'
+  ...
+# Subtest: Safari's confirming Enter, keyCode 229, does not send
+ok 77 - Safari's confirming Enter, keyCode 229, does not send
+  ---
+  duration_ms: 0.2799
+  type: 'test'
+  ...
+# Subtest: other keys do not send
+ok 78 - other keys do not send
+  ---
+  duration_ms: 0.2482
+  type: 'test'
+  ...
+# Subtest: a known provider shows by name with the key's ending
+ok 79 - a known provider shows by name with the key's ending
+  ---
+  duration_ms: 1.8206
+  type: 'test'
+  ...
+# Subtest: every listed provider shows by name
+ok 80 - every listed provider shows by name
+  ---
+  duration_ms: 0.6299
+  type: 'test'
+  ...
+# Subtest: another Provider URL shows as its host
+ok 81 - another Provider URL shows as its host
+  ---
+  duration_ms: 0.259
+  type: 'test'
+  ...
+# Subtest: the site's model is named when the visitor picked none
+ok 82 - the site's model is named when the visitor picked none
+  ---
+  duration_ms: 0.4578
+  type: 'test'
+  ...
+# Subtest: a key passed on by this site shows as via this site
+ok 83 - a key passed on by this site shows as via this site
+  ---
+  duration_ms: 0.2243
+  type: 'test'
+  ...
+# Subtest: no key and the mock router get their own line
+ok 84 - no key and the mock router get their own line
+  ---
+  duration_ms: 0.1869
+  type: 'test'
+  ...
+# Subtest: a short key is not shown
+ok 85 - a short key is not shown
+  ---
+  duration_ms: 0.3512
+  type: 'test'
+  ...
+# Subtest: a publisher-funded router says the site pays
+ok 86 - a publisher-funded router says the site pays
+  ---
+  duration_ms: 0.2216
+  type: 'test'
+  ...
+# Subtest: Gemini's two calls in one step stay two calls, and the first keeps its signature
+ok 87 - Gemini's two calls in one step stay two calls, and the first keeps its signature
+  ---
+  duration_ms: 45.2795
+  type: 'test'
+  ...
+# Subtest: the next request sends the signature back on the call it came with
+ok 88 - the next request sends the signature back on the call it came with
+  ---
+  duration_ms: 1.7522
+  type: 'test'
+  ...
+# Subtest: numbered pieces of two calls are joined as before
+ok 89 - numbered pieces of two calls are joined as before
+  ---
+  duration_ms: 1.102
+  type: 'test'
+  ...
+# Subtest: with no index, a piece with no id joins the call before it
+ok 90 - with no index, a piece with no id joins the call before it
+  ---
+  duration_ms: 2.0003
+  type: 'test'
+  ...
+# Subtest: a publisher-funded client sends no key
+ok 91 - a publisher-funded client sends no key
+  ---
+  duration_ms: 1.9387
+  type: 'test'
+  ...
+# Subtest: a plain router with no key stops before any request
+ok 92 - a plain router with no key stops before any request
+  ---
+  duration_ms: 0.9167
+  type: 'test'
+  ...
+# Subtest: a publisher-funded refusal is shown as written and keeps its status
+ok 93 - a publisher-funded refusal is shown as written and keeps its status
+  ---
+  duration_ms: 2.7059
+  type: 'test'
+  ...
+# Subtest: start() sends an S256 challenge, a state and the key label
+ok 94 - start() sends an S256 challenge, a state and the key label
+  ---
+  duration_ms: 10.8643
+  type: 'test'
+  ...
+# Subtest: a finished sign-in clears the address, saves the key and uses it
+ok 95 - a finished sign-in clears the address, saves the key and uses it
+  ---
+  duration_ms: 58.8551
+  type: 'test'
+  ...
+# Subtest: a reply with the wrong state is refused
+ok 96 - a reply with the wrong state is refused
+  ---
+  duration_ms: 2.0767
+  type: 'test'
+  ...
+# Subtest: a code OpenRouter refuses saves nothing
+ok 97 - a code OpenRouter refuses saves nothing
+  ---
+  duration_ms: 2.9061
+  type: 'test'
+  ...
+# Subtest: a code older than 10 minutes is refused
+ok 98 - a code older than 10 minutes is refused
+  ---
+  duration_ms: 2.3927
+  type: 'test'
+  ...
+# Subtest: an unanswered key exchange times out
+ok 99 - an unanswered key exchange times out
+  ---
+  duration_ms: 70.6974
+  type: 'test'
+  ...
+# Subtest: a page's own code parameter is left alone
+ok 100 - a page's own code parameter is left alone
+  ---
+  duration_ms: 0.4175
+  type: 'test'
+  ...
+# Subtest: coming back without a code cancels the sign-in
+ok 101 - coming back without a code cancels the sign-in
+  ---
+  duration_ms: 2.4134
+  type: 'test'
+  ...
+# Subtest: connecting again keeps one OpenRouter setup
+ok 102 - connecting again keeps one OpenRouter setup
+  ---
+  duration_ms: 4.446
+  type: 'test'
+  ...
+# Subtest: the key settings link uses the key's SHA-256
+ok 103 - the key settings link uses the key's SHA-256
+  ---
+  duration_ms: 1.7273
+  type: 'test'
+  ...
+# Subtest: the Connect button needs its own secure tab
+ok 104 - the Connect button needs its own secure tab
+  ---
+  duration_ms: 0.7248
+  type: 'test'
+  ...
+# Subtest: start() sends the origin, an S256 challenge, a state and the suggested limits
+ok 105 - start() sends the origin, an S256 challenge, a state and the suggested limits
+  ---
+  duration_ms: 14.6528
+  type: 'test'
+  ...
+# Subtest: a finished sign-in clears the address, saves the key and uses it
+ok 106 - a finished sign-in clears the address, saves the key and uses it
+  ---
+  duration_ms: 46.4692
+  type: 'test'
+  ...
+# Subtest: an EU key is saved for the EU API
+ok 107 - an EU key is saved for the EU API
+  ---
+  duration_ms: 5.249
+  type: 'test'
+  ...
+# Subtest: a reply with the wrong state is refused
+ok 108 - a reply with the wrong state is refused
+  ---
+  duration_ms: 3.6426
+  type: 'test'
+  ...
+# Subtest: a reply from another issuer is refused
+ok 109 - a reply from another issuer is refused
+  ---
+  duration_ms: 4.566
+  type: 'test'
+  ...
+# Subtest: a code otari.ai refuses saves nothing
+ok 110 - a code otari.ai refuses saves nothing
+  ---
+  duration_ms: 5.979
+  type: 'test'
+  ...
+# Subtest: cancelling on the consent screen saves nothing
+ok 111 - cancelling on the consent screen saves nothing
+  ---
+  duration_ms: 1.5725
+  type: 'test'
+  ...
+# Subtest: a page's own code parameter is left alone
+ok 112 - a page's own code parameter is left alone
+  ---
+  duration_ms: 0.4245
+  type: 'test'
+  ...
+# Subtest: connecting again keeps one Otari setup
+ok 113 - connecting again keeps one Otari setup
+  ---
+  duration_ms: 7.3902
+  type: 'test'
+  ...
+# Subtest: the Connect button needs its own secure tab
+ok 114 - the Connect button needs its own secure tab
+  ---
+  duration_ms: 1.1215
+  type: 'test'
+  ...
+# Subtest: a site on this computer's own address signs in
+ok 115 - a site on this computer's own address signs in
+  ---
+  duration_ms: 3.5339
+  type: 'test'
+  ...
+# Subtest: an unknown key saved in the panel never reaches the publisher-funded router
+ok 116 - an unknown key saved in the panel never reaches the publisher-funded router
+  ---
+  duration_ms: 2015.7782
+  type: 'test'
+  ...
+# Subtest: the visitor's own site gets its local-only actions as tools
+ok 117 - the visitor's own site gets its local-only actions as tools
+  ---
+  duration_ms: 4.6923
+  type: 'test'
+  ...
+# Subtest: a partner network gets only the actions its bridge shares and lists in agentTools
+ok 118 - a partner network gets only the actions its bridge shares and lists in agentTools
+  ---
+  duration_ms: 0.8558
+  type: 'test'
+  ...
+# Subtest: each refused action gets its reason
+ok 119 - each refused action gets its reason
+  ---
+  duration_ms: 0.753
+  type: 'test'
+  ...
+# Subtest: a partner's calls are checked again when the model makes them
+ok 120 - a partner's calls are checked again when the model makes them
+  ---
+  duration_ms: 6.5213
+  type: 'test'
+  ...
+# Subtest: only the page's own irreversible actions ask the page's dialog
+ok 121 - only the page's own irreversible actions ask the page's dialog
+  ---
+  duration_ms: 1.2612
+  type: 'test'
+  ...
+# Subtest: the runtime's policy is agentify-website, created once, passing strings unchanged
+ok 122 - the runtime's policy is agentify-website, created once, passing strings unchanged
+  ---
+  duration_ms: 13.627
+  type: 'test'
+  ...
+# Subtest: without Trusted Types the strings stay strings
+ok 123 - without Trusted Types the strings stay strings
+  ---
+  duration_ms: 11.2509
+  type: 'test'
+  ...
+# Subtest: a page that does not allow the policy's name gets plain strings
+ok 124 - a page that does not allow the policy's name gets plain strings
+  ---
+  duration_ms: 5.6792
+  type: 'test'
+  ...
+# Subtest: every HTML write, HTML parse and worker start uses the policy, in the runtime, the templates and each example site
+ok 125 - every HTML write, HTML parse and worker start uses the policy, in the runtime, the templates and each example site
+  ---
+  duration_ms: 520.5532
+  type: 'test'
+  ...
+# Subtest: each example has the skill's trusted-types.js
+ok 126 - each example has the skill's trusted-types.js
+  ---
+  duration_ms: 10.0187
+  type: 'test'
+  ...
+# Subtest: a hosted Otari key fills in hosted Otari, the first provider
+ok 127 - a hosted Otari key fills in hosted Otari, the first provider
+  ---
+  duration_ms: 1.5094
+  type: 'test'
+  ...
+# Subtest: an Otari EU key fills in the EU gateway
+ok 128 - an Otari EU key fills in the EU gateway
+  ---
+  duration_ms: 0.4998
+  type: 'test'
+  ...
+# Subtest: the panel shows one Otari button
+ok 129 - the panel shows one Otari button
+  ---
+  duration_ms: 1.086
+  type: 'test'
+  ...
+# Subtest: a self-hosted Otari key matches no provider
+ok 130 - a self-hosted Otari key matches no provider
+  ---
+  duration_ms: 0.3147
+  type: 'test'
+  ...
+# Subtest: a Google AI Studio key fills in Gemini under the name Google's model list uses
+ok 131 - a Google AI Studio key fills in Gemini under the name Google's model list uses
+  ---
+  duration_ms: 0.2381
+  type: 'test'
+  ...
+# Subtest: an OpenRouter key fills in OpenRouter
+ok 132 - an OpenRouter key fills in OpenRouter
+  ---
+  duration_ms: 0.2426
+  type: 'test'
+  ...
+# Subtest: the other providers still match their keys
+ok 133 - the other providers still match their keys
+  ---
+  duration_ms: 0.304
+  type: 'test'
+  ...
+# Subtest: the clean fixture builds with no findings and passes --check
+ok 134 - the clean fixture builds with no findings and passes --check
+  ---
+  duration_ms: 567.5654
+  type: 'test'
+  ...
+# Subtest: the bridge page is the template and its manifest shares no actions
+ok 135 - the bridge page is the template and its manifest shares no actions
+  ---
+  duration_ms: 249.4262
+  type: 'test'
+  ...
+# Subtest: --check fails on an edited bridge manifest
+ok 136 - --check fails on an edited bridge manifest
+  ---
+  duration_ms: 534.2466
+  type: 'test'
+  ...
+# Subtest: --check fails on a missing bridge page
+ok 137 - --check fails on a missing bridge page
+  ---
+  duration_ms: 387.2195
+  type: 'test'
+  ...
+# Subtest: a manifest without actions gets no bridge
+ok 138 - a manifest without actions gets no bridge
+  ---
+  duration_ms: 160.9849
+  type: 'test'
+  ...
+# Subtest: actions without a bridge is an error
+ok 139 - actions without a bridge is an error
+  ---
+  duration_ms: 158.7491
+  type: 'test'
+  ...
+# Subtest: a bridge outside bridge/ is an error
+ok 140 - a bridge outside bridge/ is an error
+  ---
+  duration_ms: 117.1017
+  type: 'test'
+  ...
+# Subtest: a partner given as a path is an error
+ok 141 - a partner given as a path is an error
+  ---
+  duration_ms: 127.1351
+  type: 'test'
+  ...
+# Subtest: a partner URL must end in the network name
+ok 142 - a partner URL must end in the network name
+  ---
+  duration_ms: 521.5956
+  type: 'test'
+  ...
+# Subtest: http is an error except on localhost and 127.0.0.1, which get a note before hosting
+ok 143 - http is an error except on localhost and 127.0.0.1, which get a note before hosting
+  ---
+  duration_ms: 486.2973
+  type: 'test'
+  ...
+# Subtest: a partner origin missing from allowed_peers is an error
+ok 144 - a partner origin missing from allowed_peers is an error
+  ---
+  duration_ms: 117.2531
+  type: 'test'
+  ...
+# Subtest: an MCP origin missing from allowed_peers is an error
+ok 145 - an MCP origin missing from allowed_peers is an error
+  ---
+  duration_ms: 237.4815
+  type: 'test'
+  ...
+# Subtest: the open peer policy warns
+ok 146 - the open peer policy warns
+  ---
+  duration_ms: 122.1655
+  type: 'test'
+  ...
+# Subtest: a partner without a link label is an error
+ok 147 - a partner without a link label is an error
+  ---
+  duration_ms: 107.64
+  type: 'test'
+  ...
+# Subtest: instructions that never name the partner tool warn
+ok 148 - instructions that never name the partner tool warn
+  ---
+  duration_ms: 118.9627
+  type: 'test'
+  ...
+# Subtest: a partner caller without partner rules warns
+ok 149 - a partner caller without partner rules warns
+  ---
+  duration_ms: 131.6913
+  type: 'test'
+  ...
+# Subtest: partner rules without a partner warn
+ok 150 - partner rules without a partner warn
+  ---
+  duration_ms: 134.3008
+  type: 'test'
+  ...
+# Subtest: link_slots warns
+ok 151 - link_slots warns
+  ---
+  duration_ms: 130.397
+  type: 'test'
+  ...
+# Subtest: a non-empty linking.imports warns
+ok 152 - a non-empty linking.imports warns
+  ---
+  duration_ms: 128.1577
+  type: 'test'
+  ...
+# Subtest: an allowed_peers entry that is not an origin warns
+ok 153 - an allowed_peers entry that is not an origin warns
+  ---
+  duration_ms: 124.5456
+  type: 'test'
+  ...
+# Subtest: an unused allowed_peers origin warns
+ok 154 - an unused allowed_peers origin warns
+  ---
+  duration_ms: 121.4478
+  type: 'test'
+  ...
+# Subtest: old peer rules warn
+ok 155 - old peer rules warn
+  ---
+  duration_ms: 123.018
+  type: 'test'
+  ...
+# Subtest: a bridge-actions.js in bridge/ is named in the bridge's manifest
+ok 156 - a bridge-actions.js in bridge/ is named in the bridge's manifest
+  ---
+  duration_ms: 277.6551
+  type: 'test'
+  ...
+# Subtest: partner rules that differ from the template warn
+ok 157 - partner rules that differ from the template warn
+  ---
+  duration_ms: 122.3245
+  type: 'test'
+  ...
+# Subtest: two partners that become one tool name are an error
+ok 158 - two partners that become one tool name are an error
+  ---
+  duration_ms: 127.178
+  type: 'test'
+  ...
+# Subtest: a partner listed twice is an error
+ok 159 - a partner listed twice is an error
+  ---
+  duration_ms: 119.6533
+  type: 'test'
+  ...
+# Subtest: a partner named like the agent's own tool is an error, in either order
+ok 160 - a partner named like the agent's own tool is an error, in either order
+  ---
+  duration_ms: 230.0442
+  type: 'test'
+  ...
+# Subtest: a read action with a hyphen fills the partner rule with no warning
+ok 161 - a read action with a hyphen fills the partner rule with no warning
+  ---
+  duration_ms: 124.7529
+  type: 'test'
+  ...
+# Subtest: a CRLF checkout builds and passes --check with no findings
+ok 162 - a CRLF checkout builds and passes --check with no findings
+  ---
+  duration_ms: 265.4572
+  type: 'test'
+  ...
+# Subtest: a website tool that no instructions name builds with no warning
+ok 163 - a website tool that no instructions name builds with no warning
+  ---
+  duration_ms: 118.4072
+  type: 'test'
+  ...
+# Subtest: the instruction budget is 5,000 characters
+ok 164 - the instruction budget is 5,000 characters
+  ---
+  duration_ms: 445.202
+  type: 'test'
+  ...
+# Subtest: a publisher-funded base_url used as byok_router is an error
+ok 165 - a publisher-funded base_url used as byok_router is an error
+  ---
+  duration_ms: 105.8329
+  type: 'test'
+  ...
+# Subtest: a publisher-funded router with its own byok_router builds clean
+ok 166 - a publisher-funded router with its own byok_router builds clean
+  ---
+  duration_ms: 123.8976
+  type: 'test'
+  ...
+# Subtest: a good partner passes and prints the lines to paste
+ok 167 - a good partner passes and prints the lines to paste
+  ---
+  duration_ms: 101.5461
+  type: 'test'
+  ...
+# Subtest: a manifest without CORS for the caller fails
+ok 168 - a manifest without CORS for the caller fails
+  ---
+  duration_ms: 85.1002
+  type: 'test'
+  ...
+# Subtest: a partner with actions but no bridge fails
+ok 169 - a partner with actions but no bridge fails
+  ---
+  duration_ms: 22.087
+  type: 'test'
+  ...
+# Subtest: a wrong network name fails
+ok 170 - a wrong network name fails
+  ---
+  duration_ms: 13.661
+  type: 'test'
+  ...
+# Subtest: X-Frame-Options and a narrow frame-ancestors fail
+ok 171 - X-Frame-Options and a narrow frame-ancestors fail
+  ---
+  duration_ms: 67.5308
+  type: 'test'
+  ...
+# Subtest: frame-ancestors sources match like a browser
+ok 172 - frame-ancestors sources match like a browser
+  ---
+  duration_ms: 1.3417
+  type: 'test'
+  ...
+# Subtest: a cross-origin redirect fails and a same-origin one warns
+ok 173 - a cross-origin redirect fails and a same-origin one warns
+  ---
+  duration_ms: 38.3264
+  type: 'test'
+  ...
+# Subtest: an MCP server on the partner's own origin is marked no consent card
+ok 174 - an MCP server on the partner's own origin is marked no consent card
+  ---
+  duration_ms: 33.9778
+  type: 'test'
+  ...
+# Subtest: a call back to the caller's origin is marked as skipped
+ok 175 - a call back to the caller's origin is marked as skipped
+  ---
+  duration_ms: 25.5063
+  type: 'test'
+  ...
+# Subtest: --origin equal to the partner's own origin warns
+ok 176 - --origin equal to the partner's own origin warns
+  ---
+  duration_ms: 25.4966
+  type: 'test'
+  ...
+# Subtest: a partner whose bridge shares nothing is reported, and the start of its instructions is printed
+ok 177 - a partner whose bridge shares nothing is reported, and the start of its instructions is printed
+  ---
+  duration_ms: 22.0008
+  type: 'test'
+  ...
+# Subtest: a check with no --origin prints the lines for a calling site
+ok 178 - a check with no --origin prints the lines for a calling site
+  ---
+  duration_ms: 17.7714
+  type: 'test'
+  ...
+# Subtest: link slots warn
+ok 179 - link slots warn
+  ---
+  duration_ms: 34.6131
+  type: 'test'
+  ...
+# Subtest: a links.json that callers cannot read only warns
+ok 180 - a links.json that callers cannot read only warns
+  ---
+  duration_ms: 17.8393
+  type: 'test'
+  ...
+# Subtest: a partner without actions needs no bridge
+ok 181 - a partner without actions needs no bridge
+  ---
+  duration_ms: 13.6066
+  type: 'test'
+  ...
+# Subtest: an https partner passes through a stand-in fetch
+ok 182 - an https partner passes through a stand-in fetch
+  ---
+  duration_ms: 8.9221
+  type: 'test'
+  ...
+# Subtest: the nsdeploy bridge layout passes
+ok 183 - the nsdeploy bridge layout passes
+  ---
+  duration_ms: 27.9926
+  type: 'test'
+  ...
+# Subtest: a bridge script without a JavaScript type fails
+ok 184 - a bridge script without a JavaScript type fails
+  ---
+  duration_ms: 30.8691
+  type: 'test'
+  ...
+# Subtest: a network that fails validation fails
+ok 185 - a network that fails validation fails
+  ---
+  duration_ms: 20.1664
+  type: 'test'
+  ...
+# Subtest: bad partner URLs fail before any fetch
+ok 186 - bad partner URLs fail before any fetch
+  ---
+  duration_ms: 5.374
+  type: 'test'
+  ...
+# Subtest: a partner that is not running fails with that reason
+ok 187 - a partner that is not running fails with that reason
+  ---
+  duration_ms: 14.2926
+  type: 'test'
+  ...
+# Subtest: the built and served fixture passes as a command
+ok 188 - the built and served fixture passes as a command
+  ---
+  duration_ms: 927.9029
+  type: 'test'
+  ...
+# Subtest: only the public files get the CORS header
+ok 189 - only the public files get the CORS header
+  ---
+  duration_ms: 435.5057
+  type: 'test'
+  ...
+# Subtest: the sandbox worker gets its Content-Security-Policy
+ok 190 - the sandbox worker gets its Content-Security-Policy
+  ---
+  duration_ms: 288.8559
+  type: 'test'
+  ...
+# Subtest: nothing limits framing and nothing is cached
+ok 191 - nothing limits framing and nothing is cached
+  ---
+  duration_ms: 338.5967
+  type: 'test'
+  ...
+# Subtest: paths outside the site folder are refused
+not ok 192 - paths outside the site folder are refused
+  ---
+  duration_ms: 228.2594
+  type: 'test'
+  location: 'D:\\PROJECTS\\conizanthack\\vendor\\agentic-web\\tests\\skills\\agentify-website\\scripts\\serve_site.test.mjs:438:1'
+  failureType: 'testCodeFailure'
+  error: "EPERM: operation not permitted, symlink 'C:\\Users\\<USER>\\AppData\\Local\\Temp\\serve-site-coeEO8\\secret.txt' -> 'C:\\Users\\<USER>\\AppData\\Local\\Temp\\serve-site-coeEO8\\site\\link.txt'"
+  code: 'EPERM'
+  stack: |-
+    async symlink (node:internal/fs/promises:1006:10)
+    async TestContext.testPathOutsideFolderRefused (file:///D:/PROJECTS/conizanthack/vendor/agentic-web/tests/skills/agentify-website/scripts/serve_site.test.mjs:311:7)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: files get the right content types
+ok 193 - files get the right content types
+  ---
+  duration_ms: 225.3438
+  type: 'test'
+  ...
+# Subtest: the log holds no header values
+ok 194 - the log holds no header values
+  ---
+  duration_ms: 195.5272
+  type: 'test'
+  ...
+# Subtest: --open-as changes only the printed URL
+ok 195 - --open-as changes only the printed URL
+  ---
+  duration_ms: 344.9016
+  type: 'test'
+  ...
+1..195
+# tests 195
+# suites 0
+# pass 191
+# fail 1
+# cancelled 0
+# skipped 3
+# todo 0
+# duration_ms 7357.1133

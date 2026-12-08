@@ -3,13 +3,17 @@
 // PRIVACY RULE (revision R1): nothing in this file, or anything it imports, may read the
 // visitor's details or the eligibility results. It imports only public modules.
 // tests/navigator.test.mjs fails if this file's import graph reaches js/private-state.js.
+//
+// SPEC RULE (Phase 3A, MVP §3.1/§5): the model gets NO write tools here. The pinned runtime
+// asks the visitor to confirm only "irreversible" actions (runtime/runner.js: website
+// actions); a "write" action would run with no confirmation, which the spec does not allow.
+// Provider answers reach the plan from the runtime's own trace instead (runtime-adapter.js),
+// so the model has no authority to write anything on this page.
 import { PROVIDERS } from "./js/providers.js";
-import { recordProviderAnswer } from "./js/plan-inputs.js";
 
 class SiteActions {
   static registerActions(actions) {
     actions.register(SiteActions.categoriesAction());
-    actions.register(SiteActions.addAnswerAction());
   }
 
   static categoriesAction() {
@@ -26,29 +30,8 @@ class SiteActions {
           tool: provider.key,
           page: provider.page,
         })),
-        note: "The page shows the visitor which services fit them. You cannot see that and must not guess it.",
+        note: "The page shows the visitor which services fit them and what each provider answered. You cannot see that and must not guess it.",
       }),
-    };
-  }
-
-  static addAnswerAction() {
-    return {
-      name: "add_provider_answer",
-      description: "Call it only when the visitor asks for help, after a provider answered. Add a short summary of that provider's PUBLIC answer (what it offers, places left, times, what to bring) to the plan on the visitor's page. Never include the visitor's details, names, income, household or whether they qualify. Returns a fixed acknowledgement.",
-      effect: "write",
-      inputSchema: {
-        type: "object",
-        additionalProperties: false,
-        required: ["provider", "summary"],
-        properties: {
-          provider: { type: "string", enum: PROVIDERS.map((provider) => provider.key), description: "Provider key from website_get_service_categories." },
-          summary: { type: "string", minLength: 1, maxLength: 600, description: "Two or three plain sentences from the provider's public answer." },
-        },
-      },
-      execute: (args) => {
-        recordProviderAnswer(args.provider, args.summary);
-        return { ok: true, message: "Added to the plan the visitor sees." };
-      },
     };
   }
 }

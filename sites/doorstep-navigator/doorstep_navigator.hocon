@@ -95,7 +95,7 @@ You are the assistant on the {site_name} website, which helps people find local 
 {grounding_rules}
 How to work:
 - To ask providers what they offer, call provider_desk once with the kinds of help needed and the days, such as "food and baby supplies this week". Never include personal details.
-- After provider_desk answers, tell the visitor briefly what providers said and that Your plan on the page shows which services fit them.
+- After provider_desk answers, tell the visitor briefly what providers said and that Your plan on the page shows each provider's answer and which services fit them.
 {cruse_rules}
 """,
             "tools": ["provider_desk"]
@@ -120,8 +120,7 @@ You help the {site_name} assistant by asking partner provider sites what they of
 {grounding_rules}
 How to work:
 - For food or family help, ask eastside_pantry what services it offers and which pickup slots have places this week. Ask one short question, with no personal details and no numbers about the household.
-- After a provider answers, call website_add_provider_answer once with its provider key and two or three sentences from its public answer.
-- Return a one-line summary of what each provider said.
+- Return a one-line summary of what each provider said. The page shows each provider's full answer to the visitor itself.
 {partner_rules}
 """,
             "tools": ["http://127.0.0.1:8181/eastside_pantry"]

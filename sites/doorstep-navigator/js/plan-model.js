@@ -53,12 +53,15 @@ export function buildPlan(results, inputs) {
         statusText: result ? "Rules checked on this device." : "Not contacted yet. Ask the assistant to check this provider.",
         services: services,
         providerSays: inputs.answers[provider.key] || "",
+        problem: (inputs.problems || {})[provider.key] || "",
+        note: (inputs.notes || {})[provider.key] || "",
         receipt: receipt && receipt.simulated
           ? { badge: RECEIPT_BADGE, reference: receipt.reference, summary: receipt.summary, note: RECEIPT_NOTE }
           : null,
         confirmNote: CONFIRM_NOTE,
       };
     }),
+    general: [...(inputs.general || [])],
   };
 }
 
@@ -91,7 +94,20 @@ export function paintPlan(doc, container, plan) {
     }
     return node;
   };
-  container.replaceChildren(...plan.providers.map((provider) => {
+  const nodes = [];
+  if ((plan.general || []).length) {
+    // Problems not tied to one provider, always visible above the cards (Phase 3A.1, B2).
+    const box = el("div", "", "plan-problems");
+    box.setAttribute("role", "alert");
+    box.append(el("p", "Problems in this message:", "plan-problems-title"));
+    const list = el("ul");
+    for (const text of plan.general) {
+      list.append(el("li", text));
+    }
+    box.append(list);
+    nodes.push(box);
+  }
+  container.replaceChildren(...nodes, ...plan.providers.map((provider) => {
     const card = el("article", "", "plan-card");
     card.dataset.provider = provider.key;
     card.append(el("h3", provider.label), el("p", provider.statusText, "muted"));
@@ -105,8 +121,18 @@ export function paintPlan(doc, container, plan) {
       }
       card.append(list);
     }
+    if (provider.problem) {
+      const problem = el("p", `Could not get an answer: ${provider.problem}`, "provider-problem");
+      problem.setAttribute("role", "alert");
+      card.append(problem);
+    }
     if (provider.providerSays) {
       card.append(el("p", `${provider.label} says: ${provider.providerSays}`, "provider-says"));
+    }
+    if (provider.note) {
+      // Something that happened after this provider had already answered in this message,
+      // such as a repeated call being skipped. The answer above still stands.
+      card.append(el("p", `Note: ${provider.note}`, "provider-note"));
     }
     if (provider.receipt) {
       const box = el("div", "", "receipt");

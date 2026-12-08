@@ -2,6 +2,9 @@
 // agent-manifest.json loads this module through "actions.module". Only the names in
 // "actions.agentTools" become model tools, called website_<name>.
 // Every rule lives in the page's own code (js/pickup-book.js); this file only wraps it.
+// Phase 3A (MVP §3.1, §5): no "write" action is offered to the model. The pinned runtime
+// confirms only "irreversible" actions, so a write would run with no confirmation. Filling
+// the request form stays a human-only control on the page (App.page.fillRequestForm).
 import { App } from "./js/app.js";
 import { PantryData } from "./js/pantry-data.js";
 
@@ -14,7 +17,6 @@ class SiteActions {
    */
   static registerActions(actions) {
     actions.register(SiteActions.readStateAction());
-    actions.register(SiteActions.fillFormAction());
     actions.register(SiteActions.requestPickupAction());
   }
 
@@ -29,24 +31,6 @@ class SiteActions {
         additionalProperties: false,
       },
       execute: () => App.page.getState(),
-    };
-  }
-
-  static fillFormAction() {
-    return {
-      name: "fill_request_form",
-      description: "Call it only when the visitor asks. Fill the page's simulated request form with a slot id from website_get_pantry_state and the household size the visitor gave. It sends nothing; the visitor can change or send the form on the page. Returns the filled form, or ok false with the pantry's reason, such as a full slot.",
-      effect: "write",
-      inputSchema: {
-        type: "object",
-        additionalProperties: false,
-        required: ["slotId", "householdSize"],
-        properties: {
-          slotId: { type: "string", enum: PantryData.slotIds(), description: "Slot id from website_get_pantry_state." },
-          householdSize: { type: "integer", minimum: 1, maximum: PantryData.MAX_HOUSEHOLD, description: "How many people live in the household, as the visitor said." },
-        },
-      },
-      execute: (args) => App.page.fillRequestForm(args.slotId, args.householdSize),
     };
   }
 

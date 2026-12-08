@@ -3,6 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Phase 3A.1: frames (the runtime's provider bridges) may load only from this site and
+       the approved providers in js/providers.js, and the browser checks every redirect hop
+       against this list, so a provider frame cannot be redirected to an unapproved site.
+       Keep in step with agent-manifest.json allowed_peers (tests/navigator.test.mjs). -->
+  <meta http-equiv="Content-Security-Policy" content="frame-src 'self' http://127.0.0.1:8181">
+
   <title>Doorstep — find local help without giving away your details (demo)</title>
   <meta name="description" content="Doorstep asks independent local help providers what they offer, and checks on your own device which services fit you.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">

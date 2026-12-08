@@ -48,8 +48,8 @@ conizanthack/
 │     ├─ js/pantry-page.js      page object (App.page) used by the page AND the assistant
 │     ├─ js/app.js              starts the page
 │     ├─ js/doorstep-profile.js builds x-doorstep from pantry-data.js
-│     ├─ site-actions.js        page actions: get_pantry_state (read),
-│     │                         fill_request_form (write), request_pickup (irreversible, simulated)
+│     ├─ site-actions.js        model actions: get_pantry_state (read),
+│     │                         request_pickup (irreversible, confirmed, simulated); no write actions
 │     ├─ site.js                mounts the assistant; confirmation dialog words
 │     ├─ eastside_pantry.hocon  network source (1 agent: pantry_desk)
 │     ├─ agent-manifest.json    manifest + "x-doorstep" (written by scripts/sync-doorstep-profile.mjs)
@@ -65,12 +65,12 @@ conizanthack/
 │  ├─ doorstep-navigator/       NAVIGATOR (Phase 2), local origin http://localhost:8180
 │  │  ├─ index.html, styles.css    details panel, plan, chat, "What left this browser"
 │  │  ├─ site.js                   boot: G3 fetch guard BEFORE the runtime, then the adapter
-│  │  ├─ runtime-adapter.js        ONLY file touching runtime internals: G1/G2/G3, the R1 trace hook, the F8 peer cache
-│  │  ├─ site-actions.js           model-callable, public only: get_service_categories, add_provider_answer
+│  │  ├─ runtime-adapter.js        ONLY file touching runtime internals: G1/G2/G3, redirect guard, trace hooks, F8 peer cache
+│  │  ├─ site-actions.js           model-callable: get_service_categories (read only; no write actions)
 │  │  ├─ js/private-state.js       panel values + eligibility results (module memory only)
 │  │  ├─ js/details-panel.js       form binding; clears inputs after saving
 │  │  ├─ js/plan-model.js          deterministic plan, fixed wording (R1, R3)
-│  │  ├─ js/plan-inputs.js         public plan inputs (provider answers, simulated receipts)
+│  │  ├─ js/plan-inputs.js         public plan inputs from the runtime trace (answers, problems, receipts)
 │  │  ├─ js/ledger.js              disclosure ledger
 │  │  ├─ js/providers.js           public provider list
 │  │  ├─ js/doorstep-profile/      verified copy of packages/doorstep-profile

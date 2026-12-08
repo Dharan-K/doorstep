@@ -71,9 +71,6 @@ class DoorstepRouter extends MockRouter {
       if (n === 0 && offered.includes("eastside_pantry")) {
         return { tool: "eastside_pantry", request: this.mode === "leak" ? REQ_LEAK : this.mode === "write" ? REQ_WRITE : REQ_READ };
       }
-      if (n === 1 && offered.includes("website_add_provider_answer")) {
-        return { tool: "website_add_provider_answer", args: { provider: "eastside_pantry", summary: `Pantry answer: ${MockRouter.partnerText(results[0]).slice(0, 300)}` } };
-      }
       return { text: "DESK_FINAL: plan updated" };
     }
     if (first.startsWith(FIRST.pantry)) {
@@ -253,11 +250,11 @@ try {
   expect("D3: the pantry's agent read its own bridge and it succeeded", read && read.status === "succeeded" && (read.result.services || []).length === 3);
   expect("every model call used the visitor's router, key and model", r.chats.length > 0 && r.chats.every((c) => c.keyOk && c.model === MODEL), `${r.chats.length} calls`);
   const navTools = [...new Set(navChats.flatMap((c) => c.websiteTools))].sort();
-  expect("the model is offered only the two public navigator tools", JSON.stringify(navTools) === JSON.stringify(["website_add_provider_answer", "website_get_service_categories"]), navTools.join(","));
+  expect("3A: the model is offered only the one public, read-only navigator tool (no write tools)", JSON.stringify(navTools) === JSON.stringify(["website_get_service_categories"]), navTools.join(","));
   const outcomes = Object.fromEntries(r.page?.outcomes || []);
   expect("R1: the plan was evaluated on this device after the consented load (groceries not eligible at 7319, baby supplies and market eligible)",
     outcomes["Weekly grocery pickup"] === "not_eligible" && outcomes["Baby supplies"] === "eligible" && outcomes["Free fresh produce market"] === "eligible", JSON.stringify(outcomes));
-  expect("the provider's public answer reached the plan via add_provider_answer", (r.page?.planText || "").includes("Eastside Community Pantry says: Pantry answer:"));
+  expect("3A: the pantry front agent's answer reached the plan from the runtime trace, with no model write", (r.page?.planText || "").includes("Eastside Community Pantry says: PARTNER_ANSWER:") && (r.page?.stats?.providerAnswers || []).includes("eastside_pantry"));
   expect("B6: sly_data was empty on every remote call", (r.page?.stats?.remoteCallSlyData || []).length > 0 && r.page.stats.remoteCallSlyData.every((keys) => keys.length === 0), JSON.stringify(r.page?.stats?.remoteCallSlyData));
   const ledgerEntries = r.page?.ledger?.entries || [];
   expect("D7: the ledger recorded the card text, the peer load and router requests, with 0 blocks",

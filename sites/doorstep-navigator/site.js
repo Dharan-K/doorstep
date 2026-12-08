@@ -4,9 +4,9 @@
 // (model-callable) may not.
 import { Ledger } from "./js/ledger.js";
 import { buildPlan, paintPlan } from "./js/plan-model.js";
-import { onPlanInputsChange, publicInputs, recordSimulatedReceipt } from "./js/plan-inputs.js";
+import { onPlanInputsChange, publicInputs, recordGeneralProblem, recordProviderAnswer, recordProviderProblem, recordSimulatedReceipt, startMessage } from "./js/plan-inputs.js";
 import { egressTokens, onPrivateChange, providerLoaded, resultsForRender } from "./js/private-state.js";
-import { providerFor } from "./js/providers.js";
+import { PROVIDERS, providerByUrl, providerFor } from "./js/providers.js";
 import { startDetailsPanel } from "./js/details-panel.js";
 import { installEngineAdapter, installFetchGuard } from "./runtime-adapter.js";
 
@@ -16,13 +16,28 @@ export class Navigator {
   static engine = null;
   static adapter = null;
 
+  /** :return: The origin of the AI provider the runtime will call, or null before boot. */
+  static aiProviderOrigin() {
+    try {
+      const base = Navigator.engine?.top?.llm?.baseUrl;
+      return base ? new URL(base).origin : null;
+    } catch {
+      return null;
+    }
+  }
+
   static paint() {
     paintPlan(document, document.getElementById("plan"), buildPlan(resultsForRender(), publicInputs()));
     Navigator.ledger.paint(document, document.getElementById("ledger"), location.origin);
   }
 
   static async start() {
-    installFetchGuard({ tokens: egressTokens, ledger: Navigator.ledger });
+    installFetchGuard({
+      tokens: egressTokens,
+      ledger: Navigator.ledger,
+      // B4: the visitor's configured AI provider, known once the runtime has booted.
+      aiProviderOrigin: () => Navigator.aiProviderOrigin(),
+    });
     startDetailsPanel(document);
     onPrivateChange(Navigator.paint);
     onPlanInputsChange(Navigator.paint);
@@ -42,8 +57,14 @@ export class Navigator {
         tokens: egressTokens,
         ledger: Navigator.ledger,
         providerFor: providerFor,
+        providerByUrl: providerByUrl,
+        providerKeys: PROVIDERS.map((provider) => provider.key),
         onProviderLoaded: providerLoaded,
         onSimulatedReceipt: recordSimulatedReceipt,
+        onProviderAnswer: recordProviderAnswer,
+        onProviderProblem: recordProviderProblem,
+        onGeneralProblem: recordGeneralProblem,
+        onMessageStart: startMessage,
       });
       const needsKey = !booted.engine.mockLLM && (!booted.engine.byokKey || booted.engine.byokKey === "demo");
       status.textContent = needsKey

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Runs every Phase 1 and Phase 2 check from the project root; stops at the first failure.
+# Runs every Phase 1, Phase 2, Phase 3A and 3A.1 check from the project root; stops at the first failure.
 # Usage: bash scripts/check-all.sh [--with-chrome] [--with-upstream]
-#   --with-chrome    also run both headless Chrome harnesses (set CHROME if needed)
+#   --with-chrome    also run the three headless Chrome harnesses (set CHROME if needed)
 #   --with-upstream  also run the pinned upstream repository's own Node tests
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -40,6 +40,8 @@ if [[ " $* " == *" --with-chrome "* ]]; then
   node tests/harness/provider-load-check.mjs
   step "Chrome: navigator end to end with canaries, leak attempts and the write window (Phase 2)"
   node tests/harness/navigator-e2e.mjs
+  step "Chrome: specification compliance (Phase 3A + 3A.1: confirmation, errors, router, redirects, frames)"
+  node tests/harness/phase3a-compliance.mjs
 fi
 
 if [[ " $* " == *" --with-upstream "* ]]; then

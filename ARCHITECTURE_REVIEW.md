@@ -20,6 +20,21 @@
 - **P2-5 — the runtime never reads page forms.** The details form carries `data-nsdeploy-ignore`, and the navigator manifest must never set `actions.hostPage`, `pages` or `catalog`. A test enforces both.
 - **P2-6 — model text is shown on screen.** The runtime's chat UI displays what the model wrote. A model cannot know panel values (1.3), but anything the visitor types in chat (class C) appears there and goes to the LLM provider. The R2 wording already says so.
 
+**Revision 4 (Phase 3A, 8 Dec 2026).** Details and test evidence are in `docs/PHASE3A_REPORT.md`.
+- **P3A-1 — no model-callable `write` actions.** The pinned runtime confirms only `irreversible` actions (`runner.js:375`). So the navigator's `add_provider_answer` and the pantry's `fill_request_form` were removed from the model.
+  - Provider answers now come from the runtime's `agent_result` trace events of the provider's front agent.
+  - Confirmation dialogs always show the destination and the exact arguments.
+- **P3A-2 — visible errors.** Failed, skipped, declined or refused calls, cycle stops and budget limits appear in the ledger and on the plan card, from the runtime's trace.
+- **P3A-3 — redirects refused.** Requests to other origins don't follow redirects; a redirect is refused (fail closed). The pinned runtime itself follows them with no new consent.
+
+**Revision 5 (Phase 3A.1, 8 Dec 2026).** Details and evidence are in `docs/PHASE3A_REPORT.md` §8.
+- **P3A1-1 — problems from metadata only.** A call counts as failed only from runtime metadata: span status, the result shape of a network tool, and the `composition_skip`/`composition_limit` notes. Never from provider wording.
+- **P3A1-2 — per-message problems.** Problems are cleared when a new message starts. A failure after a successful answer becomes a note and never replaces the answer.
+- **P3A1-3 — two separate ledger counts.** Privacy blocks (G1/G2/G3) and safety refusals (redirects) are counted apart. Problems are always visible, in the ledger and in the plan.
+- **P3A1-4 — AI-provider redirects classified, not exempted.** Requests to the visitor's configured AI provider get their own refusal message. There is no redirect exemption.
+- **P3A1-5 — frame policy on the navigator.** `frame-src` covers only this site and the approved providers, so a redirected provider frame can't reach an unapproved site (proven in Chrome, F1 vs F1c).
+- **Not contained (residual risk):** provider windows and code running on the provider's own origin. Alternatives are listed in the report.
+
 **Basis.** Every runtime claim below was checked against `cognizant-ai-labs/agentic-web` at commit `f8a4713` (1 Dec 2026). That commit's runtime is a copy of nsdeploy `53a787c`. File and line references point at `skills/agentify-website/runtime/` unless stated.
 
 **Labels.**
@@ -317,15 +332,15 @@ Use the words "builds on CertLogic, HSDS and rules-as-code". Never say "first" o
   - otherwise a true rule gives `eligible`;
   - a false rule gives `not_eligible` with the service's `unmet_labels`.
 
-### 6.2 Navigator network (2 agents) — revised by R1
+### 6.2 Navigator network (2 agents) — revised by R1 and P3A-1
 
-**Navigator site actions (R1):**
-- `get_service_categories` (read; public facts only);
-- `add_provider_answer({provider, summary})` (write; posts the provider agent's availability summary into the page plan, and returns a fixed acknowledgement).
+**Navigator site actions (current, P3A-1):**
+- `get_service_categories` (read; public facts only). This is the only model-callable action. There is no write action.
+- Provider answers reach the plan from the runtime trace (`agent_result` of the provider's front agent), not from a model tool. *(Under R1 alone, this was a model `write` tool, `add_provider_answer`. P3A-1 removed it because the pinned runtime runs `write` actions without confirmation.)*
 
 There is no `check_eligibility` tool and no `get_situation_status` tool. Agents:
 - **`navigator` (front):** picks need categories from the chat, hands the turn to `provider_desk`, then tells the visitor that the plan on the page shows which services fit them.
-- **`provider_desk` (internal):** calls each provider with a request of at most 140 characters, then calls `add_provider_answer`.
+- **`provider_desk` (internal):** calls each provider with a request of at most 140 characters, then returns a one-line summary. Since #127 it is optional: one front agent per network is enough.
 
 *The original 6.2 text below is kept for history only; R1 replaces its tool list.*
 
@@ -363,7 +378,7 @@ There is no `check_eligibility` tool and no `get_situation_status` tool. Agents:
 
 **R1 revision to this flow:**
 - Step 4 is no longer a model tool call. When step 3's `remote_fetch` span ends, page code reads `x-doorstep` and evaluates it into the private `results` map. The model never sees the result.
-- In step 6, `plan-render.js` builds the plan from `results` plus the provider summaries posted by `add_provider_answer`. The model's closing text is generic ("Your plan is on the page").
+- In step 6, `plan-model.js` builds the plan from `results` plus each provider's answer, which page code captures from the runtime trace (P3A-1). The model's closing text is generic ("Your plan is on the page").
 
 ### 6.4 Simulated intake receipts (R3)
 

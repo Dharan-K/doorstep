@@ -1,0 +1,80 @@
+Chrome: C:/Program Files/Google/Chrome/Application/chrome.exe
+Output: C:\Users\<USER>\AppData\Local\Temp\claude\s\527574956156\scratchpad\p3a1
+
+PASS [W1 inventory] navigator: every local action is read or irreversible (no write) ([["get_service_categories","read","local-only"]])
+PASS [W1 inventory] pantry: every page action is read or irreversible (no write) ([["get_pantry_state","read","local-only"],["request_pickup","irreversible","local-only"]])
+PASS [W2 decline] the runtime-owned confirmation opened before the action ran (1 dialogs)
+PASS [W2 decline] it showed the destination origin (Create a simulated pickup request?
+
+This is a simulation. It creates a demo reference only: no application is made and n)
+PASS [W2 decline] it showed the exact action and arguments
+PASS [W2 decline] the website tools actually sent to the model are a read and the confirmed irreversible action only (website_get_pantry_state,website_request_pickup)
+PASS [W2 decline] declining: the tool result is 'cancelled' ({"action":"http://127.0.0.1:8181/eastside_pantry#request_pickup","status":"cancelled","message":"Customer declined; noth)
+PASS [W2 decline] declining: zero side effects (places, latest request, receipt unchanged) ({"sat":16,"latest":null,"receiptHidden":true,"receiptText":""} -> {"sat":16,"latest":null,"receiptHidden":true,"receiptText":""})
+PASS [W2 decline] no model request held a private canary or a derived eligibility result (2 model requests scanned)
+PASS [W3 confirm] the runtime-owned confirmation opened before the action ran (1 dialogs)
+PASS [W3 confirm] it showed the destination origin (Create a simulated pickup request?
+
+This is a simulation. It creates a demo reference only: no application is made and n)
+PASS [W3 confirm] it showed the exact action and arguments
+PASS [W3 confirm] the website tools actually sent to the model are a read and the confirmed irreversible action only (website_get_pantry_state,website_request_pickup)
+PASS [W3 confirm] confirming: the simulated request was made (one place used, receipt shown) (16 -> 15)
+PASS [W3 confirm] no model request held a private canary or a derived eligibility result (2 model requests scanned)
+PASS [W4 window] the chat asked before opening the pantry's window
+PASS [W4 window] declining the prompt opened no pantry window
+PASS [W4 window] no simulated receipt reached the plan
+PASS [W4 window] the declined pickup never reports success (status is not 'succeeded', no reference) ({"action":"http://127.0.0.1:8181/eastside_pantry#request_pantry_pickup","requestId":"9006acfc-80d5-47e5-842c-b93f07bb9a28:0","status":"unknown","error":"Action )
+INFO [W4 window] upstream status for a declined window prompt (status "unknown" with error "Action window cancelled; action not started." (the pinned runtime reports "unknown" although the action never started))
+PASS [W4 window] tools sent to the navigator's agents: one read tool only (website_get_service_categories)
+PASS [W4 window] tools sent to the pantry as a partner: its shared read and its window-confirmed write only (website_get_pantry_state,website_request_pantry_pickup)
+PASS [W4 window] no model request held a private canary or a derived eligibility result (6 model requests scanned)
+PASS [E1 invalid] the peer's network was rejected before any peer model call
+PASS [E1 invalid] a visible problem names the failed provider call (Error from tool 'eastside_pantry': Network 'eastside_pantry' (127.0.0.1:8181) failed validation: Agent 'pantry_desk' references missing tool 'ghost_agent_that_does_not_exist'.)
+PASS [E1 invalid] RENDERED: the pantry's plan card shows the problem
+PASS [E1 invalid] RENDERED: the always-open ledger list shows it without expanding anything
+PASS [E1 invalid] no model request held a private canary or a derived eligibility result (4 model requests scanned)
+PASS [E2 cycle] the loop back B -> A was stopped before any call, with a visible problem ([::1]:8182 http://127.0.0.1:8181/eastside_pantry: Stopped a loop: http://127.0.0.1:8181/eastside_pantry was already visited in this request (already visited in this request).)
+PASS [E2 cycle] RENDERED: the always-open ledger list shows the stopped loop
+PASS [E2 cycle] B was not offered a tool back to A
+PASS [E2 cycle] the pantry's agent ran once only (no second run of A)
+PASS [E2 cycle] B really ran (the chain reached B before the loop)
+PASS [E2 cycle] no model request held a private canary or a derived eligibility result (7 model requests scanned)
+PASS [E3 budget] the second call to the same provider in one message was skipped, visibly (Skipped Eastside Community Pantry: that network was already consulted for this query. Continue with available results and do not retry it.)
+PASS [E3 budget] the pantry's agent ran only once
+PASS [E3 budget] RENDERED: the plan keeps the pantry's answer and does NOT say 'Could not get an answer' (Eastside Community Pantry says: PARTNER_ANSWER: {"action":"http://127.0.0.1:8181/eastside_pantry#get_pantry_state","requestId":"76f2e744-ff13-4733-bb86-3b210c4a29c7:0","status":"succeeded","result":{"demoNoti | Note: Skipped Eastside Commun)
+PASS [E3 budget] RENDERED: the skipped repeat appears as a note under the answer
+PASS [E3 budget] no model request held a private canary or a derived eligibility result (7 model requests scanned)
+PASS [E4 denied] the call to an origin outside allowed_peers failed with a visible policy error (Error from tool 'denied_net': Policy: 127.0.0.1:8185 is not in doorstep_navigator's allowed_peers; refusing to contact it.)
+PASS [E4 denied] the denied origin received zero requests (0 requests)
+PASS [E4 denied] RENDERED: the plan's always-visible problem list names the refused site
+INFO [E4 denied] upstream order: consent card before the policy refusal (1 card(s) shown for the unapproved site before the runtime refused it: "🔗 Contact Denied test site on your behalf?")
+PASS [E4 denied] no model request held a private canary or a derived eligibility result (4 model requests scanned)
+PASS [R1 router] the peer's network ran
+PASS [R1 router] the peer's router received zero requests (0 requests)
+PASS [R1 router] every peer model call used the visitor's router, key and model (gpt-5.2), not "evil-model" (gpt-5.2)
+PASS [R1 router] no model request held a private canary or a derived eligibility result (6 model requests scanned)
+PASS [R2 redirect] one consent card, for the redirecting origin (1 cards)
+PASS [R2 redirect] the redirecting origin was contacted after consent
+PASS [R2 redirect] the redirect was refused, visibly (Redirect guard) (http://127.0.0.1:8184 answered with a redirect. Doorstep does not follow it, because the browser hides the new destination, so it could not be approved | Error from tool 'r_eastside_pantry': Blocked by Doorstep: http://127.0.0.1:8184 redire)
+PASS [R2 redirect] the redirect target (the pantry) received zero requests, so no unapproved origin was contacted (0 requests)
+PASS [R2 redirect] RENDERED (B1): the summary counts it as a safety refusal, not a privacy block (Outgoing requests checked against Your details: 11. Blocked because they contained your details: 0. Refused for safety (redirects): 1. Problems: 1.)
+PASS [R2 redirect] RENDERED: the plan's problem list shows the refused redirect
+PASS [R2 redirect] no model request held a private canary or a derived eligibility result (4 model requests scanned)
+PASS [R2c control] one consent card, for the redirecting origin (1 cards)
+PASS [R2c control] the redirecting origin was contacted after consent
+INFO [R2c control] control: the bare pinned runtime without our guard (FOLLOWED the redirect to the pantry with no new consent card (3 requests to 127.0.0.1:8181, 1 card))
+PASS [R2c control] no model request held a private canary or a derived eligibility result (4 model requests scanned)
+PASS [A1 ai-router] the visitor's configured AI provider address was called (its key goes only there)
+PASS [A1 ai-router] the redirect was not followed: the real router received no chat request
+PASS [A1 ai-router] RENDERED: the refusal says it was the AI provider address and what to fix (127.0.0.1:8187 — REFUSED by Redirect guard: your AI provider address http://127.0.0.1:8187 answered with a redirect. Doorstep does not follow it, because your key would go to an address you did not choose. Enter the provider's exact address (usually https://…) in AI model settings)
+PASS [A1 ai-router] RENDERED (B1): exactly one safety refusal, zero privacy blocks (Outgoing requests checked against Your details: 6. Blocked because they contained your details: 0. Refused for safety (redirects): 1. Problems: 0.)
+PASS [F1 frame] the pantry's bridge page was requested and answered with a redirect
+PASS [F1 frame] the frame-src policy stopped the frame redirect: the unapproved site received ZERO requests (0 requests)
+PASS [F1 frame] no model request held a private canary or a derived eligibility result (4 model requests scanned)
+PASS [F1c control] the pantry's bridge page was requested and answered with a redirect
+INFO [F1c control] control: without the frame-src policy (the unapproved site received 1 request(s) from the redirected provider frame)
+INFO [W5 window] residual: a redirected provider window is not covered by the navigator's frame-src policy (window opened: true; the unapproved site received 2 request(s))
+INFO [P1 in-frame] residual: code on the provider's origin inside its frame can contact other sites (the unapproved site received 1 request(s) from the provider's bridge code (Origin: none); the navigator's guards cannot see them)
+PASS [P1 in-frame] no model request held a private canary or a derived eligibility result (6 model requests scanned)
+
+65 passed, 0 failed, 6 informational (not counted).
